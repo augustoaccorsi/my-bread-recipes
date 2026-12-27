@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#faf8f2">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="MultiPane">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <title>Receitas da MultiPane</title>
+</head>
+<body>
+  <header><div class="brand"><span>✳</span> pão de casa</div><p>Receitas para sua Britânia MultiPane</p></header>
+  <main>
+    <label class="search"><span>⌕</span><input id="search" type="search" placeholder="Buscar receita ou ingrediente"></label>
+    <nav id="categories" aria-label="Categorias"></nav>
+    <p id="resultCount" class="result-count"></p>
+    <section id="recipes" class="recipes"></section>
+    <footer><p>Dica: líquidos primeiro, ingredientes secos depois e fermento por último.</p><a href="https://suporte.britania.com.br/sfsites/c/sfc/servlet.shepherd/document/download/0692T00000HbOyAQAV" target="_blank" rel="noreferrer">Abrir manual da Britânia</a></footer>
+  </main>
+  <dialog id="detail"><button class="close" aria-label="Fechar">×</button><article id="detailContent"></article></dialog>
+  <script src="app.js"></script>
+</body>
+</html>
