@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Minhas Receitas de Pão</title>
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#8a4b1f" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#5e3315" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Pães">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    // Apply the saved theme before the page paints, to avoid a flash of the wrong one.
+    try {
+      var t = JSON.parse(localStorage.getItem("theme"));
+      if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-row">
+      <button id="back" class="back" hidden aria-label="Voltar">‹ Voltar</button>
+      <h1 id="title">Receitas de Pão</h1>
+      <button id="theme-toggle" class="theme-toggle" aria-label="Alternar tema claro ou escuro"></button>
+    </div>
+    <nav id="filters" class="filters" aria-label="Filtrar por tipo" hidden></nav>
+  </header>
+
+  <main id="app"></main>
+
+  <script src="recipes.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

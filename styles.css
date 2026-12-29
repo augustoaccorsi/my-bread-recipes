@@ -1,0 +1,295 @@
+:root {
+  color-scheme: light dark;
+  --brand: #8a4b1f;        /* header background */
+  --btn: #8a4b1f;          /* filled buttons / step numbers */
+  --accent: #8a4b1f;       /* headings, badge text, outlines */
+  --brand-light: #f6ebe0;
+  --bg: #fffaf4;
+  --card: #ffffff;
+  --text: #2b1d12;
+  --muted: #7a6a5c;
+  --border: #e6d8c8;
+  --star: #d99a00;
+}
+
+/* Dark palette: used when the iPhone is in dark mode (unless the user forced light),
+   or when the user forced dark with the switch in the header. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --brand: #5e3315;
+    --btn: #b0652c;
+    --accent: #e8a86b;
+    --brand-light: #2f2319;
+    --bg: #17110c;
+    --card: #231a13;
+    --text: #f2e8dd;
+    --muted: #b5a493;
+    --border: #3b2e24;
+    --star: #f0b429;
+  }
+}
+:root[data-theme="dark"] {
+  --brand: #5e3315;
+  --btn: #b0652c;
+  --accent: #e8a86b;
+  --brand-light: #2f2319;
+  --bg: #17110c;
+  --card: #231a13;
+  --text: #f2e8dd;
+  --muted: #b5a493;
+  --border: #3b2e24;
+  --star: #f0b429;
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
+/* Text size follows the iPhone setting (Dynamic Type). Everything below uses rem,
+   so it all scales with this one value. Other browsers use the 17px fallback. */
+html {
+  font-size: 17px;
+  font: -apple-system-body;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 1rem;
+  line-height: 1.45;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* ---------- Header ---------- */
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--brand);
+  color: #fff;
+  padding: calc(env(safe-area-inset-top) + 12px) 0 12px;
+}
+.topbar-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 16px;
+}
+.topbar h1 {
+  flex: 1;
+  min-width: 0;
+  font-size: 1.25rem;
+  line-height: 1.2;
+  margin: 0;
+  font-weight: 700;
+}
+.theme-toggle {
+  flex: none;
+  width: 44px;
+  height: 36px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
+  font: inherit;
+  font-size: 1.125rem;
+  line-height: 1;
+}
+.back {
+  background: none;
+  border: 0;
+  color: #fff;
+  font-size: 1.125rem;
+  padding: 8px 0;
+  white-space: nowrap;
+}
+
+.filters {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 12px 16px 2px;
+  scroll-snap-type: x proximity;
+  scroll-padding: 0 16px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  /* fade at the right edge hints that the row scrolls */
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+}
+.filters::-webkit-scrollbar { display: none; }
+.filter-chip {
+  flex: none;
+  scroll-snap-align: start;
+  min-height: 40px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.filter-chip .count { opacity: 0.7; font-weight: 500; margin-left: 6px; }
+.filter-chip.active { background: #fff; color: var(--brand); }
+.filter-chip:last-child { margin-right: 16px; }
+
+/* ---------- Layout ---------- */
+
+main {
+  padding: 16px 16px calc(env(safe-area-inset-bottom) + 32px);
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.search {
+  width: 100%;
+  font: inherit;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--text);
+  margin-bottom: 12px;
+}
+
+.card-row { display: flex; gap: 8px; margin-bottom: 10px; }
+.card {
+  display: block;
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  text-align: left;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px 16px;
+  margin-bottom: 10px;
+  font: inherit;
+  color: inherit;
+}
+.card-row .card { margin-bottom: 0; }
+.card:active { background: var(--brand-light); }
+.card .name { font-weight: 700; font-size: 1.125rem; }
+.card .meta { color: var(--muted); font-size: 0.875rem; margin-top: 2px; }
+.card .hint { color: var(--accent); font-size: 0.875rem; margin-top: 4px; }
+.guide-card { background: var(--brand-light); }
+
+.star {
+  flex: none;
+  width: 52px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--card);
+  color: var(--muted);
+  font: inherit;
+  font-size: 1.5rem;
+}
+.star.on { color: var(--star); }
+
+.empty { color: var(--muted); text-align: center; margin-top: 32px; }
+.clear-filters {
+  display: block;
+  margin: 16px auto 0;
+  font: inherit;
+  font-weight: 600;
+  padding: 10px 20px;
+  border-radius: 999px;
+  border: 1px solid var(--accent);
+  background: var(--card);
+  color: var(--accent);
+}
+
+/* ---------- Recipe ---------- */
+
+.badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.badge {
+  background: var(--brand-light);
+  color: var(--accent);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.toggle-btn {
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  min-height: 32px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--muted);
+}
+.toggle-btn.on { border-color: var(--accent); color: var(--accent); background: var(--brand-light); }
+
+h2 { font-size: 1.125rem; margin: 24px 0 8px; color: var(--accent); }
+h3 { font-size: 1rem; margin: 16px 0 4px; color: var(--muted); }
+.muted { color: var(--muted); margin: 4px 0 0; }
+.section-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 24px; }
+.section-head h2 { margin: 0 0 0; }
+.small-note { color: var(--muted); font-size: 0.8125rem; margin: 8px 0 0; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  font: inherit;
+  font-weight: 600;
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+}
+.chip.active { background: var(--btn); border-color: var(--btn); color: #fff; }
+
+ol, ul { padding-left: 0; margin: 0; list-style: none; }
+.tips li { padding: 10px 0; border-bottom: 1px solid var(--border); }
+
+.ingredients li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+.ingredients .qty { font-weight: 600; white-space: nowrap; }
+.ingredients .conv { display: block; color: var(--accent); font-size: 0.875rem; margin-top: 1px; }
+
+.steps { counter-reset: step; }
+.steps li {
+  counter-increment: step;
+  position: relative;
+  padding: 8px 0 8px 38px;
+}
+.steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 1.625rem;
+  height: 1.625rem;
+  border-radius: 50%;
+  background: var(--btn);
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-align: center;
+  line-height: 1.625rem;
+}
+
+.note {
+  background: var(--brand-light);
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 0.9375rem;
+  color: var(--text);
+  margin-top: 24px;
+}
