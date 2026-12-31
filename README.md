@@ -4,11 +4,12 @@ A small offline app with the recipes from my Britânia Multipane bread maker (12
 
 ## Features
 
-- 99 recipes taken from the Multipane manual, grouped by type (traditional, quick, special, whole wheat, gluten-free, sweet, cakes, doughs, puddings and jams).
+- 100 recipes taken from the Multipane manual, grouped by type (traditional, quick, special, whole wheat, gluten-free, sweet, cakes, doughs, puddings and jams).
 - Type filter in the header (horizontal chips) that works from any screen.
 - Search by recipe name, ingredient, or text in the instructions. Accents and plurals are ignored ("ovos" finds "ovo").
 - Loaf size selector (450, 600 or 900 g), with ingredients for each size.
 - "Como programar" panel: which program number, loaf size option and crust color to pick on the machine.
+- Total time of the cycle (from the manual's cycle table, by program and loaf size) on each recipe and in the list
 - Approximate g/ml conversion next to each ingredient (1 copo = 240 ml), which can be turned off.
 - Favorites (star on each card and recipe).
 - Keep the screen awake while cooking (where the browser supports it).
@@ -70,12 +71,20 @@ Note that GitHub Pages sites are public, and the workflow publishes everything i
   usesColor: true,                // show the crust color step
   usesSize: true,                 // show the loaf size step
   variants: [                     // one per loaf size
-    { size: "900 g", groups: [{ title: null, items: ["1 1/3 copo de água", "..."] }] },
+    { size: "900 g", groups: [
+      { title: null, items: ["1 1/3 copo de água", "..."] },
+      { title: "Só depois de ligar a máquina", later: true, items: ["1 copo de goiabada"] },
+    ] },
   ],
-  steps: [],                      // extra steps, shown under "Durante o preparo"
+  before: [],                     // steps before loading the pan, shown under "Antes de começar"
+  loadStep: null,                 // replaces the generic "put the ingredients in the pan" step
+  sizeOption: null,               // "I" or "II" when the manual's option differs from the loaf size
+  steps: [],                      // steps after pressing start, shown under "Depois de ligar a máquina"
   notes: [],                      // extra notes
 }
 ```
+
+Groups with `later: true` are add-ins (fruit, nuts, chocolate, baking powder, fillings, toppings...) that must **not** go in the pan at the start. They are highlighted with ⏱ in the ingredient list, and the matching step in `steps` says when to add them (usually after the beep).
 
 Ingredients are plain strings in the order they go into the pan. The g/ml conversion reads strings like `1 ½ colher (sopa) de margarina`, so keep that format for it to work.
 
@@ -84,4 +93,6 @@ Ingredients are plain strings in the order they go into the pan. The g/ml conver
 - **Pão Rápido** is called "Ciclo Rápido" but the manual says to select program 10 (Bolo). **Pão Italiano Temperado** is called "Ciclo Francês" but the manual says program 1 (Normal). The app shows what the manual says, with a note.
 - The manual's program table lists program 10 as both Bolo and Sanduíche (for 450 and 600 g loaves).
 - The manual only has recipes up to 900 g (plus two at 1200 g), although the machine makes 1200 g loaves.
+- Gaps in the manual (the app marks each one in the ingredient list or in a note): Torta Salgada never says when to add the filling; Bolo de Coco gives no sugar amount for the batter; Pudim de Leite and Pudim de Pão give no caramel sugar amount, and in Pudim de Leite the caramel instruction comes after INICIAR (copied as the manual has it); Cuca com Doce de Leite gives no doce de leite amount; Pão de Arroz does not say where the oregano goes; Pão de Alho is a 600 g recipe but the manual says to choose size option II.
+- The "bip" is not used the same way everywhere: some recipes say to open the lid right after the beep, others to wait about 5 minutes after it. The app repeats what each recipe says.
 - In the Trança Recheada com Cocada recipe, the manual mentions cheese that is not in the recipe; that step was removed.

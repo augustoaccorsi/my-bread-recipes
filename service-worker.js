@@ -1,5 +1,5 @@
 // Bump CACHE_VERSION whenever files change so the phone picks up the update.
-const CACHE_VERSION = "v7";
+const CACHE_VERSION = "v9";
 const CACHE_NAME = `bread-recipes-${CACHE_VERSION}`;
 const FILES = [
   "./",

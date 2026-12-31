@@ -1,4 +1,5 @@
-// Generated from the Britânia Multipane manual (docs/manual). Edit with care.
+// Recipe data from the Britânia Multipane manual (docs/manual), corrected by hand.
+// Edit this file directly. See README.md for the format.
 const PROGRAM_NAMES = {"1": "Normal", "2": "Francês", "3": "Integral", "4": "Rápido", "5": "Doce", "6": "Ultra Rápido I", "7": "Ultra Rápido II", "8": "Massa", "9": "Geléia", "10": "Bolo", "11": "Sanduíche", "12": "Assar"};
 const RECIPES = [
  {
@@ -31,7 +32,10 @@ const RECIPES = [
    }
   ],
   "steps": [],
-  "notes": []
+  "notes": [],
+  "before": [],
+  "loadStep": null,
+  "sizeOption": null
  },
  {
   "id": "pao-branco-tradicional",
@@ -42,7 +46,7 @@ const RECIPES = [
    11
   ],
   "programNote": null,
-  "usesColor": true,
+  "usesColor": false,
   "usesSize": true,
   "variants": [
    {
@@ -98,7 +102,10 @@ const RECIPES = [
    }
   ],
   "steps": [],
-  "notes": []
+  "notes": [],
+  "before": [],
+  "loadStep": null,
+  "sizeOption": null
  },
  {
   "id": "pao-basico-sem-acucar",
@@ -129,7 +136,10 @@ const RECIPES = [
    }
   ],
   "steps": [],
-  "notes": []
+  "notes": [],
+  "before": [],
+  "loadStep": null,
+  "sizeOption": null
  },
  {
   "id": "pao-de-leite",
@@ -193,7 +203,10 @@ const RECIPES = [
    }
   ],
   "steps": [],
-  "notes": []
+  "notes": [],
+  "before": [],
+  "loadStep": null,
+  "sizeOption": null
  },
  {
   "id": "pao-branco-de-manteiga",
@@ -257,7 +270,10 @@ const RECIPES = [
    }
   ],
   "steps": [],
-  "notes": []
+  "notes": [],
+  "before": [],
+  "loadStep": null,
+  "sizeOption": null
  },
  {
   "id": "pao-frances",
@@ -320,7 +336,10 @@ const RECIPES = [
    }
   ],
   "steps": [],
-  "notes": []
+  "notes": [],
+  "before": [],
+  "loadStep": null,
+  "sizeOption": null
  },
  {
   "id": "pao-ultra-rapido-i",
@@ -329,7 +348,7 @@ const RECIPES = [
   "programs": [
    6
   ],
-  "programNote": null,
+  "programNote": "Para obter o melhor resultado, selecione a cor da casca “Escura”.",
   "usesColor": true,
   "usesSize": true,
   "variants": [
@@ -351,8 +370,15 @@ const RECIPES = [
     ]
    }
   ],
-  "steps": [],
-  "notes": []
+  "steps": [
+   "Nos primeiros 6 minutos, abra a tampa e verifique o ponto da massa: ela deve ser uma bola homogênea, sem grudar na forma.",
+   "Se estiver muito dura, adicione 1 colher (sopa) de água. Se estiver mole (não forma a bolinha), adicione um pouco mais de trigo.",
+   "Feche a tampa e não volte a abri-la até o final do preparo do pão."
+  ],
+  "notes": [],
+  "before": [],
+  "loadStep": null,
+  "sizeOption": null
  },
  {
   "id": "pao-ultra-rapido-ii",
@@ -361,7 +387,7 @@ const RECIPES = [
   "programs": [
    7
   ],
-  "programNote": null,
+  "programNote": "Para obter o melhor resultado, selecione a cor da casca “Escura”.",
   "usesColor": true,
   "usesSize": true,
   "variants": [
@@ -383,8 +409,15 @@ const RECIPES = [
     ]
    }
   ],
-  "steps": [],
-  "notes": []
+  "steps": [
+   "Nos primeiros 6 minutos, abra a tampa e verifique o ponto da massa: ela deve ser uma bola homogênea, sem grudar na forma.",
+   "Se estiver muito dura, adicione 1 colher (sopa) de água. Se estiver mole (não forma a bolinha), adicione um pouco mais de trigo.",
+   "Feche a tampa e não volte a abri-la até o final do preparo do pão."
+  ],
+  "notes": [],
+  "before": [],
+  "loadStep": null,
+  "sizeOption": null
  },
  {
   "id": "pao-colonial",
@@ -432,7 +465,10 @@ const RECIPES = [
    }
   ],
   "steps": [],
-  "notes": []
+  "notes": [],
+  "before": [],
+  "loadStep": null,
+  "sizeOption": null
  },
  {
   "id": "tranca-recheada-com-peito-de-peru-e-provolone",
@@ -461,26 +497,29 @@ const RECIPES = [
       ]
      },
      {
-      "title": "Recheio",
+      "title": "Recheio (entra depois que a massa for sovada)",
       "items": [
        "150 g de peito de peru fatiado",
        "150 g de queijo provolone fatiado ou ralado de modo grosso"
-      ]
+      ],
+      "later": true
      }
     ]
    }
   ],
   "steps": [
-   "Adicionar todos os ingredientes na ordem acima, exceto o recheio.",
-   "Após o sinal sonoro (bip), deixar a Panificadora sovar a massa.",
-   "Quando terminar de sovar, retirar a forma da Panificadora, tirar a massa de dentro da forma, remover o batedor e dividir a massa em 2 porções.",
-   "Em superfície untada ou enfarinhada, abrir as porções de massa e formar 2 retângulos.",
-   "Distribuir o recheio em cada retângulo e reservar um pouco de queijo.",
-   "Enrolar como rocambole.",
-   "Enrolar os dois rocamboles de massa para fazer uma trança.",
-   "Colocar na Panificadora, polvilhar com o queijo reservado e deixar completar o ciclo."
+   "Depois do sinal sonoro (bip), deixe a panificadora sovar a massa.",
+   "Quando terminar de sovar, retire a forma da panificadora, tire a massa de dentro da forma, remova o batedor e divida a massa em 2 porções.",
+   "Em superfície untada ou enfarinhada, abra as porções e forme 2 retângulos.",
+   "Distribua o recheio em cada retângulo e reserve um pouco de queijo.",
+   "Enrole como rocambole.",
+   "Enrole os dois rocamboles de massa para fazer uma trança.",
+   "Coloque na panificadora, polvilhe com o queijo reservado e deixe completar o ciclo."
   ],
-  "notes": []
+  "notes": [],
+  "loadStep": "Coloque na forma, na ordem da lista, só os ingredientes da massa.",
+  "before": [],
+  "sizeOption": null
  },
  {
   "id": "tranca-de-frutas",
@@ -507,21 +546,21 @@ const RECIPES = [
        "1 colher (chá) de essência de baunilha",
        "2 colheres (sopa) de leite em pó",
        "4 copos de farinha de trigo",
-       "2 colheres (chá) de fermento biológico seco instantâneo"
+       "2 colheres (chá) de fermento biológico seco instantâneo",
+       "1 colher (sopa) de essência de panetone (opcional)"
       ]
      },
      {
-      "title": "Para o recheio",
+      "title": "Recheio (entra depois que a massa for sovada)",
       "items": [
-       "1 ½ copo de frutas cristalizadas",
-       "1 colher (sopa) de essência de panetone (opcional)"
-      ]
+       "1 ½ copo de frutas cristalizadas"
+      ],
+      "later": true
      }
     ]
    }
   ],
   "steps": [
-   "Adicionar todos os ingredientes na ordem acima, exceto as frutas.",
    "Após o sinal sonoro (bip) deixar sovar a massa.",
    "Quando terminar de sovar, retirar a forma da Panificadora, tirar a massa, remover o batedor e dividir a massa em 2 porções.",
    "Em superfície untada ou enfarinhada, abrir as porções de massa e formar 2 retângulos.",
@@ -531,7 +570,12 @@ const RECIPES = [
    "Colocar a trança na forma e recolocar a forma na Panificadora.",
    "Fechar a tampa e deixar completar o ciclo."
   ],
-  "notes": []
+  "notes": [
+   "No manual a essência de panetone aparece na lista do recheio, mas o manual só manda deixar de fora as frutas; por isso ela fica na forma."
+  ],
+  "loadStep": "Coloque na forma, na ordem da lista, todos os ingredientes da massa (incluindo a essência de panetone). Deixe de fora só as frutas.",
+  "before": [],
+  "sizeOption": null
  },
  {
   "id": "pao-de-cenoura",
@@ -598,7 +642,10 @@ const RECIPES = [
    }
   ],
   "steps": [],
-  "notes": []
+  "notes": [],
+  "before": [],
+  "loadStep": null,
+  "sizeOption": null
  },
  {
   "id": "pao-de-laranja",
@@ -665,7 +712,10 @@ const RECIPES = [
    }
   ],
   "steps": [],
-  "notes": []
+  "notes": [],
+  "before": [],
+  "loadStep": null,
+  "sizeOption": null
  },
  {
   "id": "pao-de-goiaba",
@@ -690,19 +740,28 @@ const RECIPES = [
        "2 colheres (sopa) de açúcar",
        "4 colheres (sopa) manteiga",
        "4 copos de farinha de trigo",
-       "2 ½ colheres (chá) de fermento seco",
-       "1 copo de Goiabada (reservar)"
+       "2 ½ colheres (chá) de fermento seco"
+      ]
+     },
+     {
+      "title": "Só depois de ligar a máquina",
+      "later": true,
+      "items": [
+       "1 copo de Goiabada"
       ]
      }
     ]
    }
   ],
   "steps": [
-   "Cortar a goiabada em cubinhos, passar na farinha de trigo.",
-   "Após ouvir um sinal sonoro ‘‘BIP’’, esperar bater a massa por aproximadamente 5 minutos, abrir a tampa e adicionar a goiabada.",
-   "Feche a tampa e a panificadora continuará o preparo."
+   "Corte a goiabada em cubinhos e passe na farinha de trigo.",
+   "Depois do sinal sonoro (bip), espere a massa bater por cerca de 5 minutos, abra a tampa e adicione a goiabada.",
+   "Feche a tampa; a panificadora continua o preparo."
   ],
-  "notes": []
+  "notes": [],
+  "before": [],
+  "loadStep": null,
+  "sizeOption": null
  },
  {
   "id": "pao-de-iogurte",
@@ -736,7 +795,10 @@ const RECIPES = [
    }
   ],
   "steps": [],
-  "notes": []
+  "notes": [],
+  "before": [],
+  "loadStep": null,
+  "sizeOption": null
  },
  {
   "id": "pao-de-maca-e-canela",
@@ -786,7 +848,10 @@ const RECIPES = [
    }
   ],
   "steps": [],
-  "notes": []
+  "notes": [],
+  "before": [],
+  "loadStep": null,
+  "sizeOption": null
  },
  {
   "id": "pao-de-cafe",
@@ -818,7 +883,10 @@ const RECIPES = [
    }
   ],
   "steps": [],
-  "notes": []
+  "notes": [],
+  "before": [],
+  "loadStep": null,
+  "sizeOption": null
  },
  {
   "id": "pao-doce-de-canela-e-aveia",
@@ -851,7 +919,10 @@ const RECIPES = [
    }
   ],
   "steps": [],
-  "notes": []
+  "notes": [],
+  "before": [],
+  "loadStep": null,
+  "sizeOption": null
  },
  {
   "id": "pao-de-arroz",
@@ -868,7 +939,7 @@ const RECIPES = [
     "size": "900 g",
     "groups": [
      {
-      "title": null,
+      "title": "Para bater no liquidificador",
       "items": [
        "2 ovos",
        "2 copo de leite morno",
@@ -876,7 +947,12 @@ const RECIPES = [
        "½ copo de queijo parmesão ralado",
        "1 ½ colher (chá) de sal",
        "1 colher (sopa) de açúcar",
-       "½ copo de arroz cozido",
+       "½ copo de arroz cozido"
+      ]
+     },
+     {
+      "title": "Na forma, depois da mistura",
+      "items": [
        "oregáno (opcional)",
        "4 copo de farinha de trigo",
        "3 colheres (chá) de fermento biológico seco instantâneo"
@@ -886,13 +962,17 @@ const RECIPES = [
    }
   ],
   "steps": [
-   "No liquidificador disponha o leite, os ovos, o queijo ralado, o sal, o açúcar, o óleo e o arroz.",
-   "Bata por 3 minutos.",
-   "Adicionar a mistura preparada no liquidificador anteriormente.",
-   "Adicionar a farinha de trigo e o fermento.",
-   "Após o término, pincele manteiga ou margarina e polvilhe queijo ralado (opcional)."
+   "Depois que o pão estiver pronto, pincele manteiga ou margarina e polvilhe queijo ralado (opcional)."
   ],
-  "notes": []
+  "notes": [
+   "O manual lista o orégano (opcional), mas não diz onde colocá-lo. Aqui ele está junto com a farinha."
+  ],
+  "before": [
+   "No liquidificador, coloque o leite, os ovos, o queijo ralado, o sal, o açúcar, o óleo e o arroz.",
+   "Bata por 3 minutos."
+  ],
+  "loadStep": "Coloque na forma a mistura do liquidificador e, por cima, a farinha de trigo e o fermento.",
+  "sizeOption": null
  },
  {
   "id": "pao-de-iogurte-natural-com-palmito-e-queijo",
@@ -917,18 +997,28 @@ const RECIPES = [
        "2 colheres (sopa) de açúcar",
        "2 colheres (sopa) de leite em pó",
        "4 copos de farinha de trigo especial",
-       "2 ½ colheres (chá) de fermento biológico seco instantâneo",
-       "1 copo de palmito picado (reservar)",
-       "1 copo de queijo provolone picado (reservar)"
+       "2 ½ colheres (chá) de fermento biológico seco instantâneo"
+      ]
+     },
+     {
+      "title": "Só depois de ligar a máquina",
+      "later": true,
+      "items": [
+       "1 copo de palmito picado",
+       "1 copo de queijo provolone picado"
       ]
      }
     ]
    }
   ],
   "steps": [
-   "Após o sinal sonoro (bip) esperar a massa bater por aproximadamente 5 minutos, abrir a tampa e adicionar o palmito e o queijo."
+   "Depois do sinal sonoro (bip), espere a massa bater por cerca de 5 minutos, abra a tampa e adicione o palmito e o queijo.",
+   "Feche a tampa e deixe completar o ciclo."
   ],
-  "notes": []
+  "notes": [],
+  "before": [],
+  "loadStep": null,
+  "sizeOption": null
  },
  {
   "id": "pao-de-beterraba",
@@ -960,7 +1050,10 @@ const RECIPES = [
    }
   ],
   "steps": [],
-  "notes": []
+  "notes": [],
+  "before": [],
+  "loadStep": null,
+  "sizeOption": null
  },
  {
   "id": "pao-pesto",
@@ -1010,7 +1103,10 @@ const RECIPES = [
    }
   ],
   "steps": [],
-  "notes": []
+  "notes": [],
+  "before": [],
+  "loadStep": null,
+  "sizeOption": null
  },
  {
   "id": "pao-de-batata-baroa-mandioquinha",
@@ -1036,16 +1132,17 @@ const RECIPES = [
        "½ colher (chá) de sal",
        "4 copos de farinha de trigo",
        "1 colher (chá) melhorador para massa de pão",
-       "2 colheres (chá) fermento biológico seco instantâneo Clara, Média ou Escura.",
-       "Fechar a tampa.",
-       "Pressionar o botão INICIAR / PARAR."
+       "2 colheres (chá) fermento biológico seco instantâneo Clara, Média ou Escura."
       ]
      }
     ]
    }
   ],
   "steps": [],
-  "notes": []
+  "notes": [],
+  "before": [],
+  "loadStep": null,
+  "sizeOption": null
  },
  {
   "id": "pao-de-batata-doce",
@@ -1076,10 +1173,13 @@ const RECIPES = [
     ]
    }
   ],
-  "steps": [],
-  "notes": [
-   "Quando faltar 1 hora para o pão ficar pronto, pincele a massa com gema de ovo para obter uma cor mais dourada."
-  ]
+  "steps": [
+   "Sugestão do manual: quando faltar 1 hora para o pão ficar pronto, pincele a massa com gema de ovo para obter uma cor mais dourada."
+  ],
+  "notes": [],
+  "before": [],
+  "loadStep": null,
+  "sizeOption": null
  },
  {
   "id": "pao-de-batata",
@@ -1112,7 +1212,10 @@ const RECIPES = [
    }
   ],
   "steps": [],
-  "notes": []
+  "notes": [],
+  "before": [],
+  "loadStep": null,
+  "sizeOption": null
  },
  {
   "id": "pao-pure-de-batata",
@@ -1144,7 +1247,10 @@ const RECIPES = [
    }
   ],
   "steps": [],
-  "notes": []
+  "notes": [],
+  "before": [],
+  "loadStep": null,
+  "sizeOption": null
  },
  {
   "id": "pao-de-requeijao-com-cebolinha",
@@ -1179,7 +1285,10 @@ const RECIPES = [
    }
   ],
   "steps": [],
-  "notes": []
+  "notes": [],
+  "before": [],
+  "loadStep": null,
+  "sizeOption": null
  },
  {
   "id": "pao-de-alho",
@@ -1188,7 +1297,7 @@ const RECIPES = [
   "programs": [
    1
   ],
-  "programNote": null,
+  "programNote": "O manual manda escolher a opção II (900 g ou 1200 g) em QUANTIDADE DE MASSA, embora esta seja uma receita de 600 g. Aqui seguimos o manual.",
   "usesColor": true,
   "usesSize": true,
   "variants": [
@@ -1214,7 +1323,10 @@ const RECIPES = [
    }
   ],
   "steps": [],
-  "notes": []
+  "notes": [],
+  "sizeOption": "II",
+  "before": [],
+  "loadStep": null
  },
  {
   "id": "pao-italiano-temperado",
@@ -1250,7 +1362,10 @@ const RECIPES = [
    }
   ],
   "steps": [],
-  "notes": []
+  "notes": [],
+  "before": [],
+  "loadStep": null,
+  "sizeOption": null
  },
  {
   "id": "pao-com-uvas-passa",
@@ -1275,8 +1390,14 @@ const RECIPES = [
        "1 colher (sopa) de açúcar",
        "2 copos de farinha de trigo",
        "1 colher (chá) de canela em pó",
-       "1 colher (chá) de fermento biológico seco instantâneo",
-       "35 g de uvas passa e/ou frutas secas (reservar)"
+       "1 colher (chá) de fermento biológico seco instantâneo"
+      ]
+     },
+     {
+      "title": "Só depois de ligar a máquina",
+      "later": true,
+      "items": [
+       "35 g de uvas passa e/ou frutas secas"
       ]
      }
     ]
@@ -1293,8 +1414,14 @@ const RECIPES = [
        "3 colheres (sopa) de açúcar",
        "3 copos de farinha de trigo especial",
        "1 colher (chá) de canela em pó",
-       "2 colheres (chá) de fermento biológico seco instantâneo",
-       "50 g de uvas passa e/ou frutas secas (reservar)"
+       "2 colheres (chá) de fermento biológico seco instantâneo"
+      ]
+     },
+     {
+      "title": "Só depois de ligar a máquina",
+      "later": true,
+      "items": [
+       "50 g de uvas passa e/ou frutas secas"
       ]
      }
     ]
@@ -1311,19 +1438,27 @@ const RECIPES = [
        "4 colheres (sopa) de açúcar",
        "4 copos de farinha de trigo especial",
        "1 ½ colher (chá) de canela em pó",
-       "3 colheres (chá) de fermento biológico seco instantâneo",
-       "70 g de uvas passa e/ou frutas secas (reservar)"
+       "3 colheres (chá) de fermento biológico seco instantâneo"
+      ]
+     },
+     {
+      "title": "Só depois de ligar a máquina",
+      "later": true,
+      "items": [
+       "70 g de uvas passa e/ou frutas secas"
       ]
      }
     ]
    }
   ],
   "steps": [
-   "Adicionar todos os ingredientes na ordem acima, exceto as uvas passa.",
-   "Após o sinal sonoro (bip), abrir a tampa e adicionar as uvas passa",
-   "Fechar a tampa e deixar completar o ciclo"
+   "Depois do sinal sonoro (bip), abra a tampa e adicione as uvas passa (ou frutas secas).",
+   "Feche a tampa e deixe completar o ciclo."
   ],
-  "notes": []
+  "notes": [],
+  "before": [],
+  "loadStep": null,
+  "sizeOption": null
  },
  {
   "id": "pao-de-nozes",
@@ -1337,12 +1472,11 @@ const RECIPES = [
   "usesSize": true,
   "variants": [
    {
-    "size": null,
+    "size": "600 g",
     "groups": [
      {
       "title": null,
       "items": [
-       "Ingrediente para pães de 600 g",
        "1 copo de água com 1 ovo (colocar o ovo dentro do copo e completar com água)",
        "3 colheres (sopa) de margarina",
        "1 ½ colher (chá) de sal",
@@ -1350,19 +1484,27 @@ const RECIPES = [
        "5 colheres (sopa) de açúcar mascavo",
        "1 colher (chá) de canela em pó",
        "3 copos de farinha de trigo especial",
-       "2 colheres (chá) de fermento biológico seco",
-       "3/4 de copo de nozes picadas (esperar pelo bip)"
+       "2 colheres (chá) de fermento biológico seco"
+      ]
+     },
+     {
+      "title": "Só depois de ligar a máquina",
+      "later": true,
+      "items": [
+       "3/4 de copo de nozes picadas"
       ]
      }
     ]
    }
   ],
   "steps": [
-   "Adicionar todos os ingredientes na ordem acima, exceto as nozes.",
-   "Após o sinal sonoro (bip), abrir a tampa e adicionar as nozes.",
-   "Fechar a tampa e deixar completar o ciclo."
+   "Depois do sinal sonoro (bip), abra a tampa e adicione as nozes.",
+   "Feche a tampa e deixe completar o ciclo."
   ],
-  "notes": []
+  "notes": [],
+  "before": [],
+  "loadStep": null,
+  "sizeOption": null
  },
  {
   "id": "pao-de-cerveja",
@@ -1393,7 +1535,10 @@ const RECIPES = [
    }
   ],
   "steps": [],
-  "notes": []
+  "notes": [],
+  "before": [],
+  "loadStep": null,
+  "sizeOption": null
  },
  {
   "id": "pao-sabor-pizza",
@@ -1427,7 +1572,10 @@ const RECIPES = [
    }
   ],
   "steps": [],
-  "notes": []
+  "notes": [],
+  "before": [],
+  "loadStep": null,
+  "sizeOption": null
  },
  {
   "id": "pao-de-calabresa-e-queijo",
@@ -1456,20 +1604,28 @@ const RECIPES = [
        "½ colher (chá) de cebola em flocos",
        "½ colher (chá) de orégano",
        "4 copos de farinha de trigo especial",
-       "2 colheres (chá) de fermento biológico seco instantâneo",
-       "½ copo de calabresa picada (esperar pelo bip)",
-       "½ copo de queijo provolone picado (esperar pelo bip)"
+       "2 colheres (chá) de fermento biológico seco instantâneo"
+      ]
+     },
+     {
+      "title": "Só depois de ligar a máquina",
+      "later": true,
+      "items": [
+       "½ copo de calabresa picada",
+       "½ copo de queijo provolone picado"
       ]
      }
     ]
    }
   ],
   "steps": [
-   "Adicionar todos os ingredientes na ordem acima, exceto a calabresa e o queijo provolone.",
-   "Após o sinal sonoro (bip), abrir a tampa e adicionar a calabresa e o queijo provolone.",
-   "Fechar a tampa e deixar completar o ciclo."
+   "Depois do sinal sonoro (bip), abra a tampa e adicione a calabresa e o queijo provolone.",
+   "Feche a tampa e deixe completar o ciclo."
   ],
-  "notes": []
+  "notes": [],
+  "before": [],
+  "loadStep": null,
+  "sizeOption": null
  },
  {
   "id": "pao-de-queijo",
@@ -1480,7 +1636,7 @@ const RECIPES = [
    11
   ],
   "programNote": null,
-  "usesColor": true,
+  "usesColor": false,
   "usesSize": true,
   "variants": [
    {
@@ -1521,7 +1677,10 @@ const RECIPES = [
    }
   ],
   "steps": [],
-  "notes": []
+  "notes": [],
+  "before": [],
+  "loadStep": null,
+  "sizeOption": null
  },
  {
   "id": "pao-de-gergelim",
@@ -1547,8 +1706,14 @@ const RECIPES = [
        "1 colher (sopa) de açúcar",
        "1 colher (chá) de leite em pó",
        "3 copos de farinha de trigo",
-       "2 colheres (chá) de fermento biológico seco instantâneo",
-       "½ copo de gergelim torrado (reservar)"
+       "2 colheres (chá) de fermento biológico seco instantâneo"
+      ]
+     },
+     {
+      "title": "Só depois de ligar a máquina",
+      "later": true,
+      "items": [
+       "½ copo de gergelim torrado"
       ]
      }
     ]
@@ -1566,18 +1731,27 @@ const RECIPES = [
        "2 colheres (sopa) de açúcar",
        "2 colheres (chá) de leite em pó",
        "6 copos de farinha de trigo",
-       "4 colheres (chá) de fermento biológico seco instantâneo",
-       "½ copo de gergelim torrado (reservar)"
+       "4 colheres (chá) de fermento biológico seco instantâneo"
+      ]
+     },
+     {
+      "title": "Só depois de ligar a máquina",
+      "later": true,
+      "items": [
+       "½ copo de gergelim torrado"
       ]
      }
     ]
    }
   ],
   "steps": [
-   "Adicionar todos os ingredientes na ordem acima, exceto o gergelim.",
-   "Após sinal sonoro (bip) esperar a massa bater por aproximadamente 5 minutos, abrir a tampa e adicionar o gergelim torrado."
+   "Depois do sinal sonoro (bip), espere a massa bater por cerca de 5 minutos, abra a tampa e adicione o gergelim torrado.",
+   "Feche a tampa e deixe completar o ciclo."
   ],
-  "notes": []
+  "notes": [],
+  "before": [],
+  "loadStep": null,
+  "sizeOption": null
  },
  {
   "id": "pao-de-milho",
@@ -1612,7 +1786,10 @@ const RECIPES = [
    }
   ],
   "steps": [],
-  "notes": []
+  "notes": [],
+  "before": [],
+  "loadStep": null,
+  "sizeOption": null
  },
  {
   "id": "pao-de-requeijao-com-azeitonas",
@@ -1637,18 +1814,28 @@ const RECIPES = [
        "1 ½ colheres (chá) de sal",
        "2 colheres (sopa) de açúcar",
        "4 copos de farinha de trigo especial",
-       "2 colheres (chá) de fermento biológico seco instantâneo",
-       "½ copo de azeitonas verdes picadas (reservar)",
-       "½ copo de azeitonas pretas picadas (reservar)"
+       "2 colheres (chá) de fermento biológico seco instantâneo"
+      ]
+     },
+     {
+      "title": "Só depois de ligar a máquina",
+      "later": true,
+      "items": [
+       "½ copo de azeitonas verdes picadas",
+       "½ copo de azeitonas pretas picadas"
       ]
      }
     ]
    }
   ],
   "steps": [
-   "Após sinal sonoro (bip) esperar a massa bater por aproximadamente 5 minutos, abrir a tampa e adicionar as azeitonas verde e preta picadas."
+   "Depois do sinal sonoro (bip), espere a massa bater por cerca de 5 minutos, abra a tampa e adicione as azeitonas verde e preta picadas.",
+   "Feche a tampa e deixe completar o ciclo."
   ],
-  "notes": []
+  "notes": [],
+  "before": [],
+  "loadStep": null,
+  "sizeOption": null
  },
  {
   "id": "pao-de-iogurte-com-tomates-secos-e-oregano",
@@ -1673,19 +1860,28 @@ const RECIPES = [
        "2 colheres (sopa) de açúcar",
        "2 colheres (sopa) de leite em pó",
        "4 copos de farinha de trigo especial",
-       "2 ½ colheres (chá) de fermento biológico seco instantâneo",
-       "1 copo de tomates secos picados (reservar)",
-       "orégano a gosto (reservar)"
+       "2 ½ colheres (chá) de fermento biológico seco instantâneo"
+      ]
+     },
+     {
+      "title": "Só depois de ligar a máquina",
+      "later": true,
+      "items": [
+       "1 copo de tomates secos picados",
+       "orégano a gosto"
       ]
      }
     ]
    }
   ],
   "steps": [
-   "Adicionar todos os ingredientes na ordem acima.(exceto o tomate seco)",
-   "Após sinal sonoro (bip) esperar a massa bater por aproximadamente 5 minutos, abrir a tampa e adicionar o tomate seco picado e o orégano."
+   "Depois do sinal sonoro (bip), espere a massa bater por cerca de 5 minutos, abra a tampa e adicione o tomate seco picado e o orégano.",
+   "Feche a tampa e deixe completar o ciclo."
   ],
-  "notes": []
+  "notes": [],
+  "before": [],
+  "loadStep": null,
+  "sizeOption": null
  },
  {
   "id": "pao-rapido-de-banana",
@@ -1712,15 +1908,19 @@ const RECIPES = [
        "1 colher (chá) de bicarbonato",
        "1 colher (chá) de canela em pó",
        "2 copos de farinha de trigo",
-       "1 colher (chá) de fermento em pó",
-       "Dica: Se preferir, adicione ½ copo de nozes picadas."
+       "1 colher (chá) de fermento em pó"
       ]
      }
     ]
    }
   ],
   "steps": [],
-  "notes": []
+  "notes": [
+   "Dica do manual: se preferir, adicione ½ copo de nozes picadas. (O manual não diz em que momento.)"
+  ],
+  "before": [],
+  "loadStep": null,
+  "sizeOption": null
  },
  {
   "id": "pao-de-banana-aveia-e-castanha",
@@ -1756,7 +1956,10 @@ const RECIPES = [
    }
   ],
   "steps": [],
-  "notes": []
+  "notes": [],
+  "before": [],
+  "loadStep": null,
+  "sizeOption": null
  },
  {
   "id": "pao-de-espinafre",
@@ -1773,10 +1976,15 @@ const RECIPES = [
     "size": "900 g",
     "groups": [
      {
-      "title": null,
+      "title": "Para bater no liquidificador",
       "items": [
        "1 copo de água com 2 ovos (coloque os ovos dentro do copo e complete com água)",
-       "1/4 copo de espinafre picado",
+       "1/4 copo de espinafre picado"
+      ]
+     },
+     {
+      "title": "Na forma, depois da mistura",
+      "items": [
        "1 ½ colheres (sopa) de margarina",
        "2 colheres (sopa) de açúcar",
        "1 ½ colheres (chá) de sal",
@@ -1787,10 +1995,13 @@ const RECIPES = [
     ]
    }
   ],
-  "steps": [
-   "Bata em um liquidificador a água, os ovos e o espinafre até virar uma mistura homogênia."
+  "steps": [],
+  "notes": [],
+  "before": [
+   "Bata no liquidificador a água, os ovos e o espinafre até virar uma mistura homogênea."
   ],
-  "notes": []
+  "loadStep": "Coloque na forma a mistura do liquidificador e, depois, os demais ingredientes na ordem da lista (o fermento por último).",
+  "sizeOption": null
  },
  {
   "id": "pao-de-abobora-e-centeio",
@@ -1826,7 +2037,10 @@ const RECIPES = [
   "steps": [],
   "notes": [
    "Pode ser feito também com farinha de trigo integral ou aveia no lugar da farinha de centeio, ou apenas com farinha branca."
-  ]
+  ],
+  "before": [],
+  "loadStep": null,
+  "sizeOption": null
  },
  {
   "id": "pao-de-ovos",
@@ -1858,7 +2072,10 @@ const RECIPES = [
    }
   ],
   "steps": [],
-  "notes": []
+  "notes": [],
+  "before": [],
+  "loadStep": null,
+  "sizeOption": null
  },
  {
   "id": "pao-de-amendoim",
@@ -1890,7 +2107,10 @@ const RECIPES = [
    }
   ],
   "steps": [],
-  "notes": []
+  "notes": [],
+  "before": [],
+  "loadStep": null,
+  "sizeOption": null
  },
  {
   "id": "pao-com-farinha-de-arroz-e-fuba",
@@ -1924,7 +2144,10 @@ const RECIPES = [
    }
   ],
   "steps": [],
-  "notes": []
+  "notes": [],
+  "before": [],
+  "loadStep": null,
+  "sizeOption": null
  },
  {
   "id": "pao-de-nozes-e-cereja",
@@ -1949,19 +2172,28 @@ const RECIPES = [
        "5 colheres (sopa) de açúcar",
        "1 colher (sopa) de raspas de casca de limão",
        "4 copos de farinha de trigo especial",
-       "2 colheres (chá) de fermento biológico seco",
-       "3 colheres (sopa) de cerejas em calda picadas (reservar)",
-       "3 colheres (sopa) de nozes picadas (reservar)"
+       "2 colheres (chá) de fermento biológico seco"
+      ]
+     },
+     {
+      "title": "Só depois de ligar a máquina",
+      "later": true,
+      "items": [
+       "3 colheres (sopa) de cerejas em calda picadas",
+       "3 colheres (sopa) de nozes picadas"
       ]
      }
     ]
    }
   ],
   "steps": [
-   "Adicionar todos os ingredientes na ordem acima (exceto a cereja e as nozes picadas)",
-   "Após o sinal sonoro (bip), abrir a tampa e adicionar os ingredientes reservados."
+   "Depois do sinal sonoro (bip), abra a tampa e adicione os ingredientes reservados (as cerejas e as nozes).",
+   "Feche a tampa e deixe completar o ciclo."
   ],
-  "notes": []
+  "notes": [],
+  "before": [],
+  "loadStep": null,
+  "sizeOption": null
  },
  {
   "id": "broa-de-fuba",
@@ -1996,7 +2228,10 @@ const RECIPES = [
    }
   ],
   "steps": [],
-  "notes": []
+  "notes": [],
+  "before": [],
+  "loadStep": null,
+  "sizeOption": null
  },
  {
   "id": "torta-salgada",
@@ -2006,7 +2241,7 @@ const RECIPES = [
    10
   ],
   "programNote": null,
-  "usesColor": true,
+  "usesColor": false,
   "usesSize": false,
   "variants": [
    {
@@ -2021,7 +2256,12 @@ const RECIPES = [
        "3 colheres (sopa) parmesão ralado",
        "1 colher (chá) sal",
        "2 copos de farinha de trigo",
-       "1 colher (sopa) fermento",
+       "1 colher (sopa) fermento"
+      ]
+     },
+     {
+      "title": "Recheio",
+      "items": [
        "Recheio à gosto"
       ]
      }
@@ -2031,7 +2271,12 @@ const RECIPES = [
   "steps": [
    "Adicionar todos os ingredientes na ordem acima reservando o recheio."
   ],
-  "notes": []
+  "notes": [
+   "O manual manda reservar o recheio, mas não diz quando nem como colocá-lo. Confira antes de fazer."
+  ],
+  "loadStep": "Coloque na forma, na ordem da lista, os ingredientes da massa, reservando o recheio.",
+  "before": [],
+  "sizeOption": null
  },
  {
   "id": "pao-com-cereais-sem-acucar",
@@ -2055,18 +2300,27 @@ const RECIPES = [
        "2 colheres (sopa) de óleo vegetal",
        "2 colheres (sopa) de adoçante dietético para culinária forno e fogão",
        "3 copos de farinha de trigo especial",
-       "3 colheres (chá) de fermento biológico seco instantâneo",
-       "1 copo de cereais integrais sem adição de açúcar (reservar)"
+       "3 colheres (chá) de fermento biológico seco instantâneo"
+      ]
+     },
+     {
+      "title": "Só depois de ligar a máquina",
+      "later": true,
+      "items": [
+       "1 copo de cereais integrais sem adição de açúcar"
       ]
      }
     ]
    }
   ],
   "steps": [
-   "Adicionar todos os ingredientes na ordem acima. Exceto os cereais.",
-   "Após sinal sonoro (bip) esperar a massa bater por aproximadamente 5 minutos, abrir a tampa e adicionar o cereal."
+   "Depois do sinal sonoro (bip), espere a massa bater por cerca de 5 minutos, abra a tampa e adicione o cereal.",
+   "Feche a tampa e deixe completar o ciclo."
   ],
-  "notes": []
+  "notes": [],
+  "before": [],
+  "loadStep": null,
+  "sizeOption": null
  },
  {
   "id": "pao-com-po-de-casca-de-maracuja-e-farinha-de-centeio-sem-acucar",
@@ -2101,7 +2355,10 @@ const RECIPES = [
    }
   ],
   "steps": [],
-  "notes": []
+  "notes": [],
+  "before": [],
+  "loadStep": null,
+  "sizeOption": null
  },
  {
   "id": "pao-de-queijo-sem-gluten",
@@ -2133,7 +2390,10 @@ const RECIPES = [
    }
   ],
   "steps": [],
-  "notes": []
+  "notes": [],
+  "before": [],
+  "loadStep": null,
+  "sizeOption": null
  },
  {
   "id": "pao-com-linhaca-e-liga-neutra-sem-gluten",
@@ -2171,7 +2431,10 @@ const RECIPES = [
    }
   ],
   "steps": [],
-  "notes": []
+  "notes": [],
+  "before": [],
+  "loadStep": null,
+  "sizeOption": null
  },
  {
   "id": "pao-com-semente-de-girassol-e-liga-neutra-sem-gluten",
@@ -2209,7 +2472,10 @@ const RECIPES = [
    }
   ],
   "steps": [],
-  "notes": []
+  "notes": [],
+  "before": [],
+  "loadStep": null,
+  "sizeOption": null
  },
  {
   "id": "pao-light-de-aveia-e-mel",
@@ -2242,7 +2508,10 @@ const RECIPES = [
    }
   ],
   "steps": [],
-  "notes": []
+  "notes": [],
+  "before": [],
+  "loadStep": null,
+  "sizeOption": null
  },
  {
   "id": "pao-de-trigo-integral-de-mistura-pronta",
@@ -2274,7 +2543,10 @@ const RECIPES = [
    }
   ],
   "steps": [],
-  "notes": []
+  "notes": [],
+  "before": [],
+  "loadStep": null,
+  "sizeOption": null
  },
  {
   "id": "pao-de-trigo-light",
@@ -2306,7 +2578,10 @@ const RECIPES = [
    }
   ],
   "steps": [],
-  "notes": []
+  "notes": [],
+  "before": [],
+  "loadStep": null,
+  "sizeOption": null
  },
  {
   "id": "pao-de-trigo-integral",
@@ -2352,10 +2627,27 @@ const RECIPES = [
       ]
      }
     ]
-   },
+   }
+  ],
+  "steps": [],
+  "notes": [],
+  "before": [],
+  "loadStep": null,
+  "sizeOption": null
+ },
+ {
+  "id": "pao-integral",
+  "name": "Pão Integral",
+  "category": "Pães integrais e light",
+  "programs": [
+   3
+  ],
+  "programNote": null,
+  "usesColor": true,
+  "usesSize": true,
+  "variants": [
    {
-    "size": null,
-    "title": "Receita alternativa",
+    "size": "900 g",
     "groups": [
      {
       "title": null,
@@ -2374,7 +2666,10 @@ const RECIPES = [
    }
   ],
   "steps": [],
-  "notes": []
+  "notes": [],
+  "before": [],
+  "loadStep": null,
+  "sizeOption": null
  },
  {
   "id": "pao-integral-perfeito",
@@ -2408,7 +2703,10 @@ const RECIPES = [
    }
   ],
   "steps": [],
-  "notes": []
+  "notes": [],
+  "before": [],
+  "loadStep": null,
+  "sizeOption": null
  },
  {
   "id": "pao-integral-light",
@@ -2441,7 +2739,10 @@ const RECIPES = [
    }
   ],
   "steps": [],
-  "notes": []
+  "notes": [],
+  "before": [],
+  "loadStep": null,
+  "sizeOption": null
  },
  {
   "id": "pao-de-centeio",
@@ -2474,7 +2775,10 @@ const RECIPES = [
    }
   ],
   "steps": [],
-  "notes": []
+  "notes": [],
+  "before": [],
+  "loadStep": null,
+  "sizeOption": null
  },
  {
   "id": "pao-de-pascoa",
@@ -2499,7 +2803,13 @@ const RECIPES = [
        "1 ½ colher (chá) de sal",
        "7 colheres (sopa) de açúcar",
        "4 copos de farinha de trigo",
-       "2 colheres (chá) de fermento biológico seco instantâneo",
+       "2 colheres (chá) de fermento biológico seco instantâneo"
+      ]
+     },
+     {
+      "title": "Só depois de ligar a máquina",
+      "later": true,
+      "items": [
        "1 copo de chocolate meio amargo em barra, cortado em pedaços e passando em farinha de trigo"
       ]
      }
@@ -2507,11 +2817,13 @@ const RECIPES = [
    }
   ],
   "steps": [
-   "Adicionar todos os ingredientes na ordem acima e reservar o chocolate.",
-   "Após o sinal sonoro (bip), esperar bater a massa por aproximadamente 5 minutos, abrir a tampa e adicionar o chocolate picado.",
-   "Fechar a tampa e a Panificadora continuará o preparo."
+   "Depois do sinal sonoro (bip), espere a massa bater por cerca de 5 minutos, abra a tampa e adicione o chocolate picado.",
+   "Feche a tampa; a panificadora continua o preparo."
   ],
-  "notes": []
+  "notes": [],
+  "before": [],
+  "loadStep": null,
+  "sizeOption": null
  },
  {
   "id": "panetone",
@@ -2537,20 +2849,28 @@ const RECIPES = [
        "2 colheres (chá) de essência de panetone",
        "1 colher (chá) de sal",
        "4 copos de trigo",
-       "2 colheres (chá) de fermento biológico seco instantâneo",
-       "1 copo de uvas passas (reservar)",
-       "1 copo de frutas cristalizadas (reservar)"
+       "2 colheres (chá) de fermento biológico seco instantâneo"
+      ]
+     },
+     {
+      "title": "Só depois de ligar a máquina",
+      "later": true,
+      "items": [
+       "1 copo de uvas passas",
+       "1 copo de frutas cristalizadas"
       ]
      }
     ]
    }
   ],
   "steps": [
-   "Adicionar todos os ingredientes na ordem acima, exceto as frutas cristalizadas e as uvas passas.",
-   "Após o sinal sonoro (bip), abrir a tampa e adicionar as frutas cristalizadas e as uvas passa.",
-   "Fechar a tampa e deixar completar o ciclo."
+   "Depois do sinal sonoro (bip), abra a tampa e adicione as frutas cristalizadas e as uvas passa.",
+   "Feche a tampa e deixe completar o ciclo."
   ],
-  "notes": []
+  "notes": [],
+  "before": [],
+  "loadStep": null,
+  "sizeOption": null
  },
  {
   "id": "pao-doce",
@@ -2582,7 +2902,10 @@ const RECIPES = [
    }
   ],
   "steps": [],
-  "notes": []
+  "notes": [],
+  "sizeOption": "I",
+  "before": [],
+  "loadStep": null
  },
  {
   "id": "cuca",
@@ -2610,14 +2933,10 @@ const RECIPES = [
        "4 copos de farinha de trigo especial",
        "2 colheres (chá) de fermento biológico seco instantâneo"
       ]
-     }
-    ]
-   },
-   {
-    "size": null,
-    "groups": [
+     },
      {
-      "title": null,
+      "title": "Cobertura (só depois que a massa crescer)",
+      "later": true,
       "items": [
        "1 colher (sopa) de margarina",
        "1 ½ colher (sopa) de açúcar",
@@ -2628,10 +2947,17 @@ const RECIPES = [
    }
   ],
   "steps": [
-   "Adicionar todos os ingredientes na ordem acima, exceto a cobertura.",
-   "Misturar com a mão a manteiga, o açúcar e a farinha até adquirir consistência de farofa. Quando o display da Panificadora marcar 1:00, pincelar o ovo sobre a massa crescida e colocar cuidadosamente a farofa sobre a massa. Fechar a tampa e deixar completar o ciclo."
+   "Quando o display da panificadora marcar 1:00, pincele o ovo sobre a massa crescida e coloque cuidadosamente a farofa sobre a massa.",
+   "Feche a tampa e deixe completar o ciclo."
   ],
-  "notes": []
+  "notes": [
+   "O manual manda pincelar “o ovo”, mas não lista um ovo extra para isso."
+  ],
+  "before": [
+   "Cobertura: misture com a mão a manteiga, o açúcar e a farinha até ficar com consistência de farofa."
+  ],
+  "loadStep": "Coloque na forma, na ordem da lista, só os ingredientes da massa.",
+  "sizeOption": null
  },
  {
   "id": "cuca-com-doce-de-leite",
@@ -2659,16 +2985,28 @@ const RECIPES = [
        "4 copos de farinha de trigo",
        "2 colheres (chá) de fermento biológico seco instantâneo"
       ]
+     },
+     {
+      "title": "Só depois de ligar a máquina",
+      "later": true,
+      "items": [
+       "Doce de leite (o manual não informa a quantidade)",
+       "Opcional: pedaços de bombom ou nozes"
+      ]
      }
     ]
    }
   ],
   "steps": [
-   "Faltando 1h50min para o pão ficar pronto. abra a tampa e faças “furos” na massa com uma colher e coloque o doce de leite em várias partes do pão. Isso deixará bolinhas de doce de leite por dentro quando estiver pronto. Depois ajeite a massa com a colher para tampar os buracos e deixá-la lisa.",
-   "Se você quiser que todo o pão tenha gosto de doce de leite, coloque no início, junto com os ingredientes 2 colheres de sopa, e logo que iniciar o processo verifique o ponto da massa, se ela ficar mole demais acrescente um pouco de farinha.",
-   "Neste pão você pode colocar, na mesma hora do doce de leite, pedaços de bombom ou nozes."
+   "Quando faltar 1h50min para o pão ficar pronto, abra a tampa e faça “furos” na massa com uma colher. Coloque o doce de leite em várias partes do pão (isso deixa bolinhas de doce de leite por dentro) e ajeite a massa com a colher para tapar os buracos e deixá-la lisa.",
+   "Pedaços de bombom ou nozes podem ser colocados na mesma hora do doce de leite."
   ],
-  "notes": []
+  "notes": [
+   "Dica do manual: se quiser que todo o pão tenha gosto de doce de leite, coloque 2 colheres (sopa) no início, junto com os ingredientes, e logo que iniciar o processo verifique o ponto da massa. Se ela ficar mole demais, acrescente um pouco de farinha."
+  ],
+  "before": [],
+  "loadStep": null,
+  "sizeOption": null
  },
  {
   "id": "pao-de-banana-com-chocolate",
@@ -2693,18 +3031,27 @@ const RECIPES = [
        "1 colher (chá) de canela em pó",
        "6 colheres (sopa) de açúcar",
        "3 copos de farinha de trigo especial",
-       "2 colheres (chá) de fermento biológico seco instantâneo",
-       "3/4 copo de chocolate em pedaços grandes (reservar)"
+       "2 colheres (chá) de fermento biológico seco instantâneo"
+      ]
+     },
+     {
+      "title": "Só depois de ligar a máquina",
+      "later": true,
+      "items": [
+       "3/4 copo de chocolate em pedaços grandes"
       ]
      }
     ]
    }
   ],
   "steps": [
-   "Adicionar todos os ingredientes na ordem acima. Exceto o chocolate.",
-   "Após sinal sonoro (bip) esperar a massa bater por aproximadamente 5 minutos, abrir a tampa e adicionar o chocolate em pedaços."
+   "Depois do sinal sonoro (bip), espere a massa bater por cerca de 5 minutos, abra a tampa e adicione o chocolate em pedaços.",
+   "Feche a tampa e deixe completar o ciclo."
   ],
-  "notes": []
+  "notes": [],
+  "before": [],
+  "loadStep": null,
+  "sizeOption": null
  },
  {
   "id": "pao-doce-de-coco",
@@ -2736,7 +3083,10 @@ const RECIPES = [
    }
   ],
   "steps": [],
-  "notes": []
+  "notes": [],
+  "before": [],
+  "loadStep": null,
+  "sizeOption": null
  },
  {
   "id": "tranca-recheada-com-cocada",
@@ -2767,29 +3117,34 @@ const RECIPES = [
       ]
      },
      {
-      "title": "Para o recheio",
+      "title": "Recheio (prepare antes; entra depois que a massa for sovada)",
       "items": [
        "1 pacote de 100 g de coco ralado",
        "1 copo de água com 3 colheres (sopa) de leite em pó",
        "6 colheres (sopa) de açúcar",
        "1 colher (sopa) de amido de milho",
        "Cravo-da-índia a gosto"
-      ]
+      ],
+      "later": true
      }
     ]
    }
   ],
   "steps": [
-   "Recheio: em uma panela, colocar o coco, a água, o leite em pó e o açúcar. Misturar e cozinhar por cerca de 15 minutos.",
-   "Acrescentar o amido de milho dissolvido em 2 colheres de água e deixar ferver mais alguns minutos. Reservar e deixar esfriar.",
-   "Massa: após o sinal sonoro (bip), deixar a panificadora sovar.",
-   "Quando terminar de sovar, retirar a forma, tirar a massa, remover o batedor e dividir a massa em 2 porções.",
-   "Em superfície untada ou enfarinhada, abrir as porções e formar 2 retângulos. Distribuir a cocada em cada um e enrolar como rocambole.",
-   "Enrolar os dois rocamboles para fazer uma trança, colocar na forma, recolocar na panificadora, fechar a tampa e deixar completar o ciclo."
+   "Depois do sinal sonoro (bip), deixe a panificadora sovar.",
+   "Quando terminar de sovar, retire a forma, tire a massa de dentro da forma, remova o batedor e divida a massa em 2 porções.",
+   "Em superfície untada ou enfarinhada, abra as porções e forme 2 retângulos. Distribua a cocada em cada um e enrole como rocambole.",
+   "Enrole os dois rocamboles para fazer uma trança, coloque na forma, recoloque na panificadora, feche a tampa e deixe completar o ciclo."
   ],
   "notes": [
    "Se desejar, reserve 2 colheres (sopa) de coco ralado, misture com 2 colheres (sopa) de açúcar e polvilhe sobre o pão antes de assar."
-  ]
+  ],
+  "before": [
+   "Recheio: em uma panela, coloque o coco, a água, o leite em pó e o açúcar. Misture e cozinhe por cerca de 15 minutos.",
+   "Acrescente o amido de milho dissolvido em 2 colheres (sopa) de água e deixe ferver mais alguns minutos. Reserve e deixe esfriar."
+  ],
+  "loadStep": "Coloque na forma, na ordem da lista, só os ingredientes da massa.",
+  "sizeOption": null
  },
  {
   "id": "bolo-formigueiro",
@@ -2800,7 +3155,7 @@ const RECIPES = [
    10
   ],
   "programNote": "O manual indica o programa 1 (Normal) ou o 10 (Bolo/Rápido). No ciclo Rápido, coloque todos os ingredientes no início do preparo e não dá para escolher o tamanho.",
-  "usesColor": true,
+  "usesColor": false,
   "usesSize": true,
   "variants": [
    {
@@ -2815,21 +3170,29 @@ const RECIPES = [
        "3 ovos",
        "1 ½ copo de açúcar",
        "1 copo de amido de milho",
-       "3 copos de farinha de trigo",
-       "2 colheres (sopa) de fermento em pó químico (reservar)",
-       "1/3 de copo de chocolate granulado (reservar)"
+       "3 copos de farinha de trigo"
+      ]
+     },
+     {
+      "title": "Só depois de ligar a máquina",
+      "later": true,
+      "items": [
+       "2 colheres (sopa) de fermento em pó químico",
+       "1/3 de copo de chocolate granulado"
       ]
      }
     ]
    }
   ],
   "steps": [
-   "Adicionar todos os ingredientes na ordem acima reservando o fermento e o chocolate",
-   "Após o sinal sonoro (bip), abrir a tampa e adicionar o chocolate e o fermento.",
-   "Fechar a tampa e deixar a Panificadora completar o ciclo",
-   "Aguardar esfriar para desenformar o bolo. Obs.: Quando escolhido o ciclo ‘‘Rápido’’, colocar todos ingredientes no início do preparo. Não será possível escolher a função ‘‘TAMANHO’’."
+   "Depois do sinal sonoro (bip), abra a tampa e adicione o chocolate granulado e o fermento.",
+   "Feche a tampa e deixe a panificadora completar o ciclo.",
+   "Espere esfriar para desenformar o bolo."
   ],
-  "notes": []
+  "notes": [],
+  "before": [],
+  "loadStep": null,
+  "sizeOption": null
  },
  {
   "id": "bolo-de-coco",
@@ -2846,43 +3209,56 @@ const RECIPES = [
     "size": "900 g",
     "groups": [
      {
-      "title": null,
+      "title": "Para hidratar o coco",
+      "items": [
+       "1 copo de leite morno"
+      ]
+     },
+     {
+      "title": "Na forma, nesta ordem",
       "items": [
        "1 1/3 copo de água",
-       "4 colheres (sopa) de leite em pó",
-       "3 colheres (sopa) de manteiga ou margarina",
        "3 ovos",
-       "100 g coco ralado",
+       "3 colheres (sopa) de manteiga ou margarina",
+       "Açúcar (o manual não informa a quantidade para a massa)",
+       "4 colheres (sopa) de leite em pó",
        "1 copo de amido de milho",
        "3 copos de farinha de trigo",
-       "2 colheres (sopa) de fermento em pó químico",
-       "1 copo de leite morno (reservar)"
+       "100 g de coco ralado (hidratado, menos 4 colheres para a cobertura)"
       ]
-     }
-    ]
-   },
-   {
-    "size": null,
-    "groups": [
+     },
      {
-      "title": null,
+      "title": "Só depois de ligar a máquina",
+      "later": true,
       "items": [
-       "Leite condensado para cobertura (reservar)",
-       "3 colheres (sopa) de açúcar (reservar)"
+       "2 colheres (sopa) de fermento em pó químico"
+      ]
+     },
+     {
+      "title": "Cobertura",
+      "later": true,
+      "items": [
+       "Leite condensado: 1/2 lata (ou caixa), misturado com 4 colheres (sopa) do coco hidratado",
+       "3 colheres (sopa) de açúcar"
       ]
      }
     ]
    }
   ],
   "steps": [
-   "Hidratar o coco com 1 copo de leite morno.",
-   "Reservar 4 colheres (sopa) para a cobertura, misturando com 1/2 lata/caixa de leite condensado.",
-   "Na forma da Panificadora colocar na ordem abaixo: · Água · Ovos · Manteiga ou margarina · Açúcar · Leite em pó · Amido de milho · Farinha de trigo · Coco ralado",
-   "Após aproximadamente 12 minutos a massa bate pela segunda vez. Adicionar o fermento.",
-   "Fechar a tampa da Panificadora e deixar completar o ciclo.",
-   "Distribuir a cobertura de leite condensado e coco."
+   "Depois de cerca de 12 minutos, a massa bate pela segunda vez: adicione o fermento.",
+   "Feche a tampa da panificadora e deixe completar o ciclo.",
+   "Distribua a cobertura de leite condensado e coco."
   ],
-  "notes": []
+  "notes": [
+   "Atenção: o manual lista “3 colheres (sopa) de açúcar (reservar)” junto da cobertura, mas também manda colocar açúcar na forma sem dizer a quantidade, e não explica onde usar esse açúcar da cobertura. Confira antes de fazer."
+  ],
+  "before": [
+   "Hidrate o coco com 1 copo de leite morno.",
+   "Reserve 4 colheres (sopa) desse coco para a cobertura, misturando com 1/2 lata (ou caixa) de leite condensado."
+  ],
+  "loadStep": "Coloque na forma, fora da máquina, nesta ordem: água, ovos, manteiga ou margarina, açúcar, leite em pó, amido de milho, farinha de trigo e o coco hidratado.",
+  "sizeOption": null
  },
  {
   "id": "bolo-salgado",
@@ -2906,9 +3282,15 @@ const RECIPES = [
        "½ copo de óleo",
        "1 colher (chá) de sal",
        "1 copo de amido de milho",
-       "2 ½ copos de farinha de trigo",
-       "1 colher (sopa) de fermento em pó químico - reservar",
-       "1 gomo de lingüiça calabresa cortada em fatias – reservar",
+       "2 ½ copos de farinha de trigo"
+      ]
+     },
+     {
+      "title": "Só depois de ligar a máquina",
+      "later": true,
+      "items": [
+       "1 colher (sopa) de fermento em pó químico",
+       "1 gomo de lingüiça calabresa cortada em fatias",
        "1 colher (sopa) de orégano ou 2 colheres (sopa) de queijo ralado (opcional)"
       ]
      }
@@ -2916,11 +3298,13 @@ const RECIPES = [
    }
   ],
   "steps": [
-   "Retirar a forma da Panificadora e colocar os 6 primeiros ingredientes .",
-   "Após aproximadamente 12 minutos a massa bate pela segunda vez. Adicionar o fermento.",
-   "Quando o display mostrar 1:00 abrir a tampa e colocar suavemente as fatias de calabresa. Cobrir com orégano ou queijo parmesão ralado."
+   "Depois de cerca de 12 minutos, a massa bate pela segunda vez: adicione o fermento.",
+   "Quando o display mostrar 1:00, abra a tampa e coloque suavemente as fatias de calabresa. Cubra com orégano ou queijo parmesão ralado."
   ],
-  "notes": []
+  "notes": [],
+  "loadStep": "Coloque na forma os 6 primeiros ingredientes da lista: ovos, leite, óleo, sal, amido de milho e farinha de trigo.",
+  "before": [],
+  "sizeOption": null
  },
  {
   "id": "bolo-de-chocolate",
@@ -2953,7 +3337,10 @@ const RECIPES = [
    }
   ],
   "steps": [],
-  "notes": []
+  "notes": [],
+  "before": [],
+  "loadStep": null,
+  "sizeOption": null
  },
  {
   "id": "bolo-de-aipim-com-coco",
@@ -2978,20 +3365,28 @@ const RECIPES = [
        "1 pacote de 100 g de coco ralado desidratado.",
        "500g de mandioca crua ralada.",
        "2 copos de farinha de trigo.",
-       "1 colher (chá) de sal.",
-       "2 colheres (chá) de fermento em pó químico (reservar)"
+       "1 colher (chá) de sal."
+      ]
+     },
+     {
+      "title": "Só depois de ligar a máquina",
+      "later": true,
+      "items": [
+       "2 colheres (chá) de fermento em pó químico"
       ]
      }
     ]
    }
   ],
   "steps": [
-   "Hidratar o coco com 1 copo de leite ou água morna",
-   "6.Fechar a tampa.",
-   "7.Pressionar o botão INICIAR/PARAR.",
-   "8.Quando a panificadora bater a massa pela segunda vez adicionar o fermento, fechar a tampa e deixar completar o ciclo."
+   "Quando a panificadora bater a massa pela segunda vez, adicione o fermento, feche a tampa e deixe completar o ciclo."
   ],
-  "notes": []
+  "notes": [],
+  "before": [
+   "Hidrate o coco com 1 copo de leite ou água morna (esse copo não está na lista de ingredientes do manual)."
+  ],
+  "loadStep": null,
+  "sizeOption": null
  },
  {
   "id": "bolo-de-limao",
@@ -3017,20 +3412,29 @@ const RECIPES = [
        "02 ovos",
        "1 copo de açúcar",
        "1 copo de amido de milho",
-       "2 copos de farinha de trigo",
-       "1 colher (sopa) de fermento em pó químico (reservar)"
+       "2 copos de farinha de trigo"
+      ]
+     },
+     {
+      "title": "Só depois de ligar a máquina",
+      "later": true,
+      "items": [
+       "1 colher (sopa) de fermento em pó químico"
       ]
      }
     ]
    }
   ],
   "steps": [
-   "Reservar 2 colheres (sopa) do suco de limão e 1 colher (sopa) das raspas misturando com 5 colheres (sopa) de açúcar de confeiteiro reservando para a cobertura",
-   "Adicionar todos os ingredientes na ordem acima. Exceto o fermento.",
-   "Quando a Multi Pane bater a massa pela segunda vez adicionar o fermento, fechar a tampa e deixar completar o ciclo",
-   "Esperar esfriar, desenformar e colocar a cobertura."
+   "Quando a Multi Pane bater a massa pela segunda vez, adicione o fermento, feche a tampa e deixe completar o ciclo.",
+   "Espere esfriar, desenforme e coloque a cobertura."
   ],
-  "notes": []
+  "notes": [],
+  "before": [
+   "Para a cobertura: misture 2 colheres (sopa) do suco de limão, 1 colher (sopa) das raspas e 5 colheres (sopa) de açúcar de confeiteiro. Reserve."
+  ],
+  "loadStep": null,
+  "sizeOption": null
  },
  {
   "id": "bolo-de-refrigerante-cola",
@@ -3041,7 +3445,7 @@ const RECIPES = [
    4
   ],
   "programNote": null,
-  "usesColor": true,
+  "usesColor": false,
   "usesSize": false,
   "variants": [
    {
@@ -3058,7 +3462,7 @@ const RECIPES = [
       ]
      },
      {
-      "title": "Cobertura",
+      "title": "Cobertura de leite condensado (opcional)",
       "items": [
        "½ copo leite condensado",
        "1/2 copo de leite de coco",
@@ -3070,10 +3474,13 @@ const RECIPES = [
    }
   ],
   "steps": [
-   "Misturar todos os ingredientes no liquidificador até adquirir consistência homogênea.",
-   "Passar sobre o bolo ainda quente e distribuir o coco ralado para enfeitar."
+   "Bata no liquidificador todos os ingredientes da cobertura até ficar homogêneo.",
+   "Passe sobre o bolo ainda quente e distribua o coco ralado para enfeitar."
   ],
-  "notes": []
+  "notes": [],
+  "before": [],
+  "loadStep": null,
+  "sizeOption": null
  },
  {
   "id": "bolo-de-laranja",
@@ -3098,19 +3505,29 @@ const RECIPES = [
        "1 ½ copo de açúcar",
        "2 colheres (sopa) de leite em pó",
        "1 copo de amido de milho",
-       "3 copos de farinha de trigo",
-       "2 colher (sopa) de fermento em pó químico (reserve)"
+       "3 copos de farinha de trigo"
+      ]
+     },
+     {
+      "title": "Só depois de ligar a máquina",
+      "later": true,
+      "items": [
+       "2 colher (sopa) de fermento em pó químico"
       ]
      }
     ]
    }
   ],
   "steps": [
-   "Adicionar todos os ingredientes na ordem acima. Exceto o fermento.",
-   "Quando a Multi Pane bater a massa pela segunda vez adicionar o fermento, fechar a tampa e deixar completar o ciclo.",
-   "Esperar esfriar, desenformar e colocar a cobertura. Dica: Misturar 2 colheres (sopa) de suco de laranja com 4 colheres de sopa de açúcar de confeiteiro. Colocar sobre o bolo ainda quente. Deixar esfriar e desenformar."
+   "Quando a Multi Pane bater a massa pela segunda vez, adicione o fermento, feche a tampa e deixe completar o ciclo.",
+   "Espere esfriar, desenforme e coloque a cobertura."
   ],
-  "notes": []
+  "notes": [
+   "Dica do manual para a cobertura: misture 2 colheres (sopa) de suco de laranja com 4 colheres (sopa) de açúcar de confeiteiro e coloque sobre o bolo ainda quente. Deixe esfriar e desenforme."
+  ],
+  "before": [],
+  "loadStep": null,
+  "sizeOption": null
  },
  {
   "id": "bolo-de-pao-de-queijo",
@@ -3134,20 +3551,28 @@ const RECIPES = [
        "½ copo de óleo",
        "3 copos de polvilho azedo",
        "1 colher (chá) sal",
-       "2 copos de queijo mussarela picado (reservar)",
-       "1 copo de queijo parmesão ralado (reservar)",
-       "1 pitada de orégano (reservar)",
        "2 colheres (chá) de fermento em pó químico"
+      ]
+     },
+     {
+      "title": "Só depois de ligar a máquina",
+      "later": true,
+      "items": [
+       "2 copos de queijo mussarela picado",
+       "1 copo de queijo parmesão ralado",
+       "1 pitada de orégano"
       ]
      }
     ]
    }
   ],
   "steps": [
-   "Adicionar ovo, leite, óleo, polvilho, sal e o fermento.",
-   "Após o sinal sonoro ‘‘BIP’’ Colocar mussarela, parmesão, e o orégano e deixe até completar o ciclo."
+   "Depois do sinal sonoro (bip), coloque a mussarela, o parmesão e o orégano e deixe até completar o ciclo."
   ],
-  "notes": []
+  "notes": [],
+  "loadStep": "Coloque na forma os ovos, o leite, o óleo, o polvilho, o sal e o fermento.",
+  "before": [],
+  "sizeOption": null
  },
  {
   "id": "bolo-de-fuba",
@@ -3158,7 +3583,7 @@ const RECIPES = [
    4
   ],
   "programNote": null,
-  "usesColor": true,
+  "usesColor": false,
   "usesSize": false,
   "variants": [
    {
@@ -3182,7 +3607,10 @@ const RECIPES = [
    }
   ],
   "steps": [],
-  "notes": []
+  "notes": [],
+  "before": [],
+  "loadStep": null,
+  "sizeOption": null
  },
  {
   "id": "queijadinha",
@@ -3192,7 +3620,7 @@ const RECIPES = [
    10
   ],
   "programNote": null,
-  "usesColor": true,
+  "usesColor": false,
   "usesSize": false,
   "variants": [
    {
@@ -3207,26 +3635,28 @@ const RECIPES = [
        "1 colheres (sopa) de margarina",
        "2 copo de farinha de trigo especial",
        "1 copos de fubá de milho",
-       "½ copo de coco ralado (reservar)",
-       "½ copo de queijo ralado (reservar)",
        "1 colher (sopa) de fermento químico em pó"
+      ]
+     },
+     {
+      "title": "Só depois de ligar a máquina",
+      "later": true,
+      "items": [
+       "½ copo de coco ralado",
+       "½ copo de queijo ralado"
       ]
      }
     ]
    }
   ],
   "steps": [
-   "Adicionar todos os ingredientes na ordem acima, exceto o coco e o queijo ralado.",
-   "Após sinal sonoro (bip) esperar a massa bater por aproximadamente 5 minutos, abrir a tampa e adicionar o coco e o queijo ralado. O Básico das Massas É possível utilizar a sua Panificadora para preparar massas que serão depois manipuladas e assadas em um forno convencional. Ver abaixo algumas instruções gerais sobre o preparo das massas.",
-   "Selecionar o ciclo Massa conforme indicado.",
-   "Apertar o botão Iniciar/Parar.",
-   "Quando a massa estiver pronta será ouvido um bip e o display mostrará 0:00",
-   "Cobrir uma superfície lisa com farinha. Usando uma espátula de borracha, remover a massa da forma de assar e colocar sobre a superfície. Amassar com a mão para tirar todo o ar.",
-   "Modelar a massa da forma que o usuário preferir: bolinhos, rosquinhas e outros.",
-   "Colocar a massa modelada em uma forma de assar convencional untada. Cobrir e deixar crescer por aproximadamente uma hora.",
-   "Assar conforme indicado na receita. Retirar do forno e deixar descansar ou servir quente. Para reduzir o tempo de crescimento da massa salgada, aquecer o forno do seu fogão por 5 minutos e depois desligar. Modelar a massa e colocar em uma forma conforme instruções e cobrir com um pano limpo. Colocar a massa no forno desligado até que ela tenha dobrado de tamanho. Isto reduzirá o tempo de crescimento em aproximadamente meia hora."
+   "Depois do sinal sonoro (bip), espere a massa bater por cerca de 5 minutos, abra a tampa e adicione o coco e o queijo ralado.",
+   "Feche a tampa e deixe completar o ciclo."
   ],
-  "notes": []
+  "notes": [],
+  "before": [],
+  "loadStep": null,
+  "sizeOption": null
  },
  {
   "id": "massa-para-pizza",
@@ -3271,9 +3701,15 @@ const RECIPES = [
    }
   ],
   "steps": [
-   "Quando a massa estiver pronta, retirá-la da forma de assar e colocar a massa dentro de uma forma de pizza untada e modelar com as mãos ou com um garfo. Deixar crescer por 10 minutos. Aquecer o forno do fogão. Colocar o molho sobre a massa e depois acrescentar os outros ingredientes. Deixar no forno aproximadamente 20 minutos ou até a massa ficar dourada."
+   "Quando a massa estiver pronta, retire-a da forma de assar e coloque em uma forma de pizza untada. Modele com as mãos ou com um garfo.",
+   "Deixe crescer por 10 minutos. Aqueça o forno do fogão.",
+   "Coloque o molho sobre a massa e depois acrescente os outros ingredientes.",
+   "Deixe no forno por aproximadamente 20 minutos ou até a massa ficar dourada."
   ],
-  "notes": []
+  "notes": [],
+  "before": [],
+  "loadStep": null,
+  "sizeOption": null
  },
  {
   "id": "massa-caseira",
@@ -3303,10 +3739,13 @@ const RECIPES = [
    }
   ],
   "steps": [
-   "Fechar a tampa e pressionar o botão INICIAR / PARAR. Quando a massa estiver pronta, retirá-la da forma de assar e colocar em uma superfície coberta com uma fina camada de farinha.",
-   "Enrolar a massa e cortar em tiras finas. Cozinhar em água fervente de 10 a 15 minutos."
+   "Quando a massa estiver pronta, retire-a da forma de assar e coloque em uma superfície coberta com uma fina camada de farinha.",
+   "Enrole a massa e corte em tiras finas. Cozinhe em água fervente de 10 a 15 minutos."
   ],
-  "notes": []
+  "notes": [],
+  "before": [],
+  "loadStep": null,
+  "sizeOption": null
  },
  {
   "id": "massa-com-ovos",
@@ -3337,10 +3776,13 @@ const RECIPES = [
    }
   ],
   "steps": [
-   "5.Fechar a tampa e pressionar o botão INICIAR / PARAR. Quando a massa estiver pronta, retirá-la da forma de assar e colocar em uma superfície coberta com uma fina camada de farinha.",
-   "6.Enrolar a massa e cortar em tiras finas. Cozinhar em água fervente de 10 a 15 minutos."
+   "Quando a massa estiver pronta, retire-a da forma de assar e coloque em uma superfície coberta com uma fina camada de farinha.",
+   "Enrole a massa e corte em tiras finas. Cozinhe em água fervente de 10 a 15 minutos."
   ],
-  "notes": []
+  "notes": [],
+  "before": [],
+  "loadStep": null,
+  "sizeOption": null
  },
  {
   "id": "massa-de-esfiha",
@@ -3371,8 +3813,19 @@ const RECIPES = [
     ]
    }
   ],
-  "steps": [],
-  "notes": []
+  "steps": [
+   "Quando a massa estiver pronta, a panificadora apita e o display mostra 0:00.",
+   "Cubra uma superfície lisa com farinha. Com uma espátula de borracha, retire a massa da forma de assar e coloque sobre a superfície. Amasse com a mão para tirar todo o ar.",
+   "Modele a massa como preferir: bolinhos, rosquinhas e outros.",
+   "Coloque a massa modelada em uma forma de assar convencional untada. Cubra e deixe crescer por cerca de 1 hora.",
+   "Asse conforme indicado na receita. Retire do forno e deixe descansar ou sirva quente."
+  ],
+  "notes": [
+   "Instruções gerais do manual para massas (“O básico das massas”); esta receita não traz instruções próprias."
+  ],
+  "before": [],
+  "loadStep": null,
+  "sizeOption": null
  },
  {
   "id": "paezinhos-de-iogurte-natural-com-azeite-de-oliva-e-linhaca",
@@ -3391,14 +3844,14 @@ const RECIPES = [
      {
       "title": null,
       "items": [
-       "1 copo de iogurte natural desnatado",
-       "4 colheres (sopa) de azeite de oliva extra virgem",
-       "1/4 copo de água",
        "1 colher (sopa) de açúcar refinado",
        "1 colher (chá) de sal",
-       "3 colheres (sopa) de semente de linhaça triturada",
-       "3 copos de farinha trigo",
        "1 colher (sopa) rasa de fermento biológico seco instantâneo",
+       "1 copo de iogurte natural desnatado",
+       "4 colheres (sopa) de azeite de oliva extra virgem",
+       "3 colheres (sopa) de semente de linhaça triturada",
+       "1/4 copo de água",
+       "3 copos de farinha trigo",
        "Para polvilhar: 2 colheres de sopa de semente de linhaça inteira"
       ]
      }
@@ -3406,16 +3859,17 @@ const RECIPES = [
    }
   ],
   "steps": [
-   "Quando a massa estiver pronta, retire e monte os pãezinhos:",
-   "Dividir a massa em 12 unidades",
-   "Modelar no formato de bolinhas",
-   "Acondicionar os pãezinhos em uma forma retangular média, de maneira que fiquem próximos",
-   "Deixar descansar até dobrar de volume (aproximadamente 1 hora, em temperatura ambiente de 22°C)",
-   "Pincelar água e polvilhar a semente de linhaça após o crescimento; Assar em forno médio (180°C) por 20 minutos."
+   "Quando a massa estiver pronta, retire-a da forma e monte os pãezinhos.",
+   "Divida a massa em 12 unidades e modele em bolinhas.",
+   "Acondicione os pãezinhos em uma forma retangular média, de maneira que fiquem próximos.",
+   "Deixe descansar até dobrar de volume (aproximadamente 1 hora, em temperatura ambiente de 22 °C).",
+   "Pincele água e polvilhe a semente de linhaça inteira após o crescimento.",
+   "Asse em forno médio (180 °C) por 20 minutos."
   ],
-  "notes": [
-   "Ordem dos ingredientes ajustada para seguir a regra do manual (líquidos, depois secos, fermento por último)."
-  ]
+  "notes": [],
+  "before": [],
+  "loadStep": null,
+  "sizeOption": null
  },
  {
   "id": "massa-basica-para-salgados",
@@ -3446,8 +3900,19 @@ const RECIPES = [
     ]
    }
   ],
-  "steps": [],
-  "notes": []
+  "steps": [
+   "Quando a massa estiver pronta, a panificadora apita e o display mostra 0:00.",
+   "Cubra uma superfície lisa com farinha. Com uma espátula de borracha, retire a massa da forma de assar e coloque sobre a superfície. Amasse com a mão para tirar todo o ar.",
+   "Modele a massa como preferir: bolinhos, rosquinhas e outros.",
+   "Coloque a massa modelada em uma forma de assar convencional untada. Cubra e deixe crescer por cerca de 1 hora.",
+   "Asse conforme indicado na receita. Retire do forno e deixe descansar ou sirva quente."
+  ],
+  "notes": [
+   "Instruções gerais do manual para massas (“O básico das massas”); esta receita não traz instruções próprias."
+  ],
+  "before": [],
+  "loadStep": null,
+  "sizeOption": null
  },
  {
   "id": "rolinhos-com-mel-e-trigo",
@@ -3482,7 +3947,10 @@ const RECIPES = [
    "Quando a massa estiver pronta, retirar a massa da forma e moldar conforme desejar.",
    "Levar ao forno convencional (180ºC), de 25 e 30 minutos."
   ],
-  "notes": []
+  "notes": [],
+  "before": [],
+  "loadStep": null,
+  "sizeOption": null
  },
  {
   "id": "focaccia",
@@ -3499,7 +3967,7 @@ const RECIPES = [
     "size": null,
     "groups": [
      {
-      "title": null,
+      "title": "Massa",
       "items": [
        "1 copo de água",
        "1 colher (chá) de sal",
@@ -3509,14 +3977,10 @@ const RECIPES = [
        "3 copos de farinha de trigo especial",
        "2 colheres (chá) de fermento biológico seco instantâneo"
       ]
-     }
-    ]
-   },
-   {
-    "size": null,
-    "groups": [
+     },
      {
-      "title": null,
+      "title": "Cobertura (depois que a massa estiver pronta)",
+      "later": true,
       "items": [
        "1 ½ colher (sopa) de azeite de oliva",
        "½ copo de tomates secos",
@@ -3527,14 +3991,16 @@ const RECIPES = [
    }
   ],
   "steps": [
-   "Adicionar todos os ingredientes na ordem acima, exceto os ingredientes da cobertura.",
-   "Quando a massa estiver pronta, retirar da forma e colocar em uma assadeira untada, cobrir com um pano e deixar descansar por 30 minutos.",
-   "Com os dedos, fazer cavidades a cada 2 cm em toda a massa.",
-   "Pincelar o azeite de oliva sobre a massa, colocar os tomates e o queijo parmesão nas cavidades.",
-   "Aquecer o forno convencional (200ºC) e assar de 15 a 20 minutos, ou até a borda da massa dourar.",
-   "Deixar esfriar e cortar antes de servir."
+   "Quando a massa estiver pronta, retire da forma e coloque em uma assadeira untada, cubra com um pano e deixe descansar por 30 minutos.",
+   "Com os dedos, faça cavidades a cada 2 cm em toda a massa.",
+   "Pincele o azeite de oliva sobre a massa e coloque os tomates e o queijo parmesão nas cavidades.",
+   "Aqueça o forno convencional (200 °C) e asse de 15 a 20 minutos, ou até a borda da massa dourar.",
+   "Deixe esfriar e corte antes de servir."
   ],
-  "notes": []
+  "notes": [],
+  "loadStep": "Coloque na forma, na ordem da lista, só os ingredientes da massa.",
+  "before": [],
+  "sizeOption": null
  },
  {
   "id": "pizza-enrolada",
@@ -3566,12 +4032,15 @@ const RECIPES = [
    }
   ],
   "steps": [
-   "Quando a massa estiver pronta, retirar a massa da forma e colocar sobre uma superfície polvilhada com farinha de trigo, dividir e 2 partes.",
-   "Abrir a massa com ajuda de um rolo no formato de um retângulo de aproximadamente 35x20cm.",
-   "Passar molho de tomate a gosto, colocar queijo, presunto, orégano, enrolar como um rocambole, colocar em uma assadeira.",
-   "10.Pincelar com ovo e polvilhar com queijo ralado, aguarde 15 minutos para crescer e leve ao forno em temperatura média até dourar."
+   "Quando a massa estiver pronta, retire-a da forma e coloque sobre uma superfície polvilhada com farinha de trigo. Divida em 2 partes.",
+   "Abra a massa com um rolo em um retângulo de aproximadamente 35 x 20 cm.",
+   "Passe molho de tomate a gosto, coloque queijo, presunto e orégano, enrole como um rocambole e coloque em uma assadeira.",
+   "Pincele com ovo e polvilhe com queijo ralado. Aguarde 15 minutos para crescer e leve ao forno em temperatura média até dourar."
   ],
-  "notes": []
+  "notes": [],
+  "before": [],
+  "loadStep": null,
+  "sizeOption": null
  },
  {
   "id": "torcidinhos-orelha-de-gato-ou-cueca-virada",
@@ -3608,7 +4077,10 @@ const RECIPES = [
    "Corte em retângulos médios, faça um pequeno corte no centro e passe um dos lados pelo buraco do corte.",
    "Frite em óleo quente."
   ],
-  "notes": []
+  "notes": [],
+  "before": [],
+  "loadStep": null,
+  "sizeOption": null
  },
  {
   "id": "sonho",
@@ -3645,7 +4117,10 @@ const RECIPES = [
    "Corte em retângulos médios, faça um pequeno corte no centro e passe um dos lados pelo buraco do corte.",
    "Frite em óleo quente."
   ],
-  "notes": []
+  "notes": [],
+  "before": [],
+  "loadStep": null,
+  "sizeOption": null
  },
  {
   "id": "brioches",
@@ -3681,7 +4156,10 @@ const RECIPES = [
    "Moldar a massa no formato de preferência.",
    "Levar ao forno convencional (180ºC) durante 25 a 30 minutos"
   ],
-  "notes": []
+  "notes": [],
+  "before": [],
+  "loadStep": null,
+  "sizeOption": null
  },
  {
   "id": "massa-de-pizza-integral",
@@ -3733,7 +4211,10 @@ const RECIPES = [
    "Abra a massa com um rolo ou cilindro até a espessura desejada.",
    "Levar ao forno convencional (180ºC) durante 15 minutos ou até ficar dourada"
   ],
-  "notes": []
+  "notes": [],
+  "before": [],
+  "loadStep": null,
+  "sizeOption": null
  },
  {
   "id": "croissant-doce",
@@ -3763,13 +4244,18 @@ const RECIPES = [
    }
   ],
   "steps": [
-   "Após o final do processo retire a massa da forma.",
-   "Colocar a massa em uma superfície lisa coberta com farinha de trigo.",
+   "Após o final do processo, retire a massa da forma.",
+   "Coloque a massa em uma superfície lisa coberta com farinha de trigo.",
    "Abra a massa com um rolo ou cilindro até a espessura desejada.",
-   "Moldar a massa no formato de preferência. Pincelar com uma gema de ovo.",
-   "Levar ao forno convencional (180ºC) durante 25 a 30 minutos. Dica: A receita pode ser variada adicionando recheio de preferência (doce de leite, brigadeiro, geléias, entre outros)."
+   "Molde a massa no formato de preferência. Pincele com uma gema de ovo.",
+   "Leve ao forno convencional (180 °C) durante 25 a 30 minutos."
   ],
-  "notes": []
+  "notes": [
+   "Dica do manual: a receita pode ser variada adicionando recheio de preferência (doce de leite, brigadeiro, geléias, entre outros)."
+  ],
+  "before": [],
+  "loadStep": null,
+  "sizeOption": null
  },
  {
   "id": "croissant-de-queijo",
@@ -3801,13 +4287,18 @@ const RECIPES = [
    }
   ],
   "steps": [
-   "Após o final do processo retire a massa da forma.",
-   "Colocar a massa em uma superfície lisa coberta com farinha de trigo.",
+   "Após o final do processo, retire a massa da forma.",
+   "Coloque a massa em uma superfície lisa coberta com farinha de trigo.",
    "Abra a massa com um rolo ou cilindro até a espessura desejada.",
-   "Moldar a massa no formato de preferência. Pincelar com uma gema de ovo.",
-   "Levar ao forno convencional (180ºC) durante 25 a 30 minutos. Dica: A receita pode ser variada substituindo o queijo por calabresa, presunto, temperos de preferência, entre outros."
+   "Molde a massa no formato de preferência. Pincele com uma gema de ovo.",
+   "Leve ao forno convencional (180 °C) durante 25 a 30 minutos."
   ],
-  "notes": []
+  "notes": [
+   "Dica do manual: a receita pode ser variada substituindo o queijo por calabresa, presunto, temperos de preferência, entre outros."
+  ],
+  "before": [],
+  "loadStep": null,
+  "sizeOption": null
  },
  {
   "id": "pudim-de-leite",
@@ -3830,14 +4321,27 @@ const RECIPES = [
        "1 copo de leite condensado",
        "2 copos de leite"
       ]
+     },
+     {
+      "title": "Para o caramelo",
+      "items": [
+       "Açúcar (o manual não informa a quantidade)"
+      ]
      }
     ]
    }
   ],
   "steps": [
-   "Bater no liquidificador os ingredientes acima."
+   "Em uma panela separada, derreta o açúcar até virar caramelo, caramelize a forma e adicione os ingredientes."
   ],
-  "notes": []
+  "notes": [
+   "Esta é a ordem do manual: a instrução do caramelo vem depois de INICIAR/PARAR."
+  ],
+  "before": [
+   "Bata no liquidificador os ingredientes da lista."
+  ],
+  "loadStep": "Coloque a mistura do liquidificador na forma.",
+  "sizeOption": null
  },
  {
   "id": "pudim-de-pao",
@@ -3867,11 +4371,16 @@ const RECIPES = [
     ]
    }
   ],
-  "steps": [
-   "Bater no liquidificador os ingredientes acima",
-   "Em uma panela separada, derreter o açúcar até virar caramelo, caramelizar a forma e adicionar os ingredientes."
+  "steps": [],
+  "notes": [
+   "O manual não informa a quantidade de açúcar do caramelo."
   ],
-  "notes": []
+  "before": [
+   "Bata no liquidificador os ingredientes da lista.",
+   "Retire a forma de assar da panificadora. Em uma panela separada, derreta o açúcar até virar caramelo e caramelize a forma."
+  ],
+  "loadStep": "Coloque a mistura do liquidificador na forma caramelizada.",
+  "sizeOption": null
  },
  {
   "id": "geleia-de-morango",
@@ -3899,7 +4408,10 @@ const RECIPES = [
    }
   ],
   "steps": [],
-  "notes": []
+  "notes": [],
+  "before": [],
+  "loadStep": null,
+  "sizeOption": null
  },
  {
   "id": "geleia-de-abacaxi",
@@ -3927,6 +4439,9 @@ const RECIPES = [
    }
   ],
   "steps": [],
-  "notes": []
+  "notes": [],
+  "before": [],
+  "loadStep": null,
+  "sizeOption": null
  }
 ];

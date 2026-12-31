@@ -20,9 +20,12 @@ const CATEGORY_ORDER = [
 ];
 
 // Total time per program for the 900 g / 1200 g option (manual, page 6-7).
-const PROGRAM_TIMES = {
-  1: "3h00", 2: "3h50", 3: "3h40", 4: "1h40", 5: "2h55", 6: "0h58",
-  7: "0h58", 8: "1h30", 9: "1h20", 10: "2h50", 11: "3h00", 12: "1h00",
+// Total time in minutes, from the manual's "Tabela dos ciclos".
+// I = loaves of 450 g / 600 g, II = loaves of 900 g / 1200 g.
+const PROGRAM_TOTALS = {
+  1: { I: 173, II: 180 }, 2: { I: 220, II: 230 }, 3: { I: 212, II: 220 }, 4: 100,
+  5: { I: 170, II: 175 }, 6: 58, 7: 58, 8: 90, 9: 80, 10: 170,
+  11: { I: 175, II: 180 }, 12: 60,
 };
 
 // ---------- Saved settings (localStorage) ----------
@@ -224,6 +227,37 @@ function sizeOption(size) {
   return grams <= 600 ? "I (450 g ou 600 g)" : "II (900 g ou 1200 g)";
 }
 
+function formatDuration(minutes) {
+  if (minutes < 60) return `${minutes} min`;
+  return `${Math.floor(minutes / 60)}h${String(minutes % 60).padStart(2, "0")}`;
+}
+
+function programMinutes(program, option) {
+  const total = PROGRAM_TOTALS[program];
+  if (typeof total === "number") return total;
+  return total[option];
+}
+
+function recipeOption(recipe, variant) {
+  if (recipe.sizeOption) return recipe.sizeOption;
+  const grams = parseInt(variant.size, 10);
+  return grams && grams <= 600 ? "I" : "II";
+}
+
+// One entry per program the recipe can use: { program, minutes }.
+function cycleTimes(recipe, variant) {
+  const option = recipeOption(recipe, variant);
+  return recipe.programs.map((program) => ({ program, minutes: programMinutes(program, option) }));
+}
+
+// Short text for the recipe list, e.g. "3h00" or "2h53–3h00".
+function timeSummary(recipe) {
+  const all = recipe.variants.flatMap((variant) => cycleTimes(recipe, variant).map((t) => t.minutes));
+  const min = Math.min(...all);
+  const max = Math.max(...all);
+  return min === max ? formatDuration(min) : `${formatDuration(min)}–${formatDuration(max)}`;
+}
+
 let refreshCards = null; // set while the list screen is showing
 
 // The type chips live in the header, so they are available on every screen.
@@ -240,7 +274,8 @@ function renderFilters(recenter) {
     const chip = el("button", active ? "filter-chip active" : "filter-chip", option === FAVORITES ? "★ Favoritas" : option);
     chip.append(el("span", "count", String(count)));
     chip.setAttribute("aria-pressed", active ? "true" : "false");
-    chip.addEventListener("click", () => setCategory(option));
+    // Tapping the selected type again clears it and shows everything.
+    chip.addEventListener("click", () => setCategory(active && option !== ALL ? ALL : option));
     filters.append(chip);
   }
   filters.hidden = false;
@@ -282,7 +317,7 @@ function searchData(recipe) {
     const ingredients = new Set();
     for (const variant of recipe.variants) for (const group of variant.groups) for (const item of group.items) ingredients.add(item);
     // Ingredients that only appear in the instructions (e.g. "add the chocolate after the beep") count too.
-    const extras = [...recipe.steps, ...recipe.notes];
+    const extras = [...(recipe.before || []), ...recipe.steps, ...recipe.notes];
     recipe._items = [
       ...[...ingredients].map((text) => ({ text, norm: normalize(text), kind: "ingredient" })),
       ...extras.map((text) => ({ text, norm: normalize(text), kind: "step" })),
@@ -378,7 +413,7 @@ function renderList() {
         const card = el("button", "card");
         card.append(el("div", "name", recipe.name));
         const size = sizeSummary(recipe);
-        card.append(el("div", "meta", `Programa ${programLabel(recipe.programs)}${size ? " · " + size : ""}`));
+        card.append(el("div", "meta", `Programa ${programLabel(recipe.programs)}${size ? " · " + size : ""} · ${timeSummary(recipe)}`));
         const hint = matchHint(recipe, tokens);
         if (hint) card.append(el("div", "hint", hint));
         card.addEventListener("click", () => {
@@ -414,8 +449,8 @@ function renderIngredients(variant, showConversions) {
   const wrapper = el("div");
   let anyConversion = false;
   for (const group of variant.groups) {
-    if (group.title) wrapper.append(el("h3", null, group.title));
-    const ul = el("ul", "ingredients");
+    if (group.title) wrapper.append(el("h3", group.later ? "later-title" : null, group.later ? `⏱ ${group.title}` : group.title));
+    const ul = el("ul", group.later ? "ingredients later" : "ingredients");
     for (const item of group.items) {
       const li = el("li");
       const box = el("div");
@@ -438,12 +473,22 @@ function renderIngredients(variant, showConversions) {
   return wrapper;
 }
 
+// Programs that make a yeast dough: the yeast goes in last, in a hole in the flour.
+const YEAST_PROGRAMS = [1, 2, 3, 5, 6, 7, 11];
+
 function setupSteps(recipe, variant) {
-  const steps = [
-    "Coloque os ingredientes na forma, fora da máquina, na ordem da lista: líquidos, secos e o fermento por último (num buraco na farinha, longe do sal e da água).",
-    `Encaixe a forma, aperte OPÇÕES até aparecer o programa ${programLabel(recipe.programs)}.`,
-  ];
-  const option = recipe.usesSize ? sizeOption(variant.size) : null;
+  const hasLater = variant.groups.some((g) => g.later);
+  let load = recipe.loadStep;
+  if (!load) {
+    const yeast = recipe.programs.some((p) => YEAST_PROGRAMS.includes(p));
+    load = hasLater
+      ? "Coloque na forma, fora da máquina, os ingredientes da lista que não estão destacados, na ordem da lista"
+      : "Coloque os ingredientes na forma, fora da máquina, na ordem da lista";
+    load += yeast ? ": líquidos, secos e o fermento por último (num buraco na farinha, longe do sal e da água)." : ".";
+    if (hasLater) load += " Deixe de fora os blocos destacados com ⏱: eles só entram depois (veja “Depois de ligar a máquina”).";
+  }
+  const steps = [load, `Encaixe a forma, aperte OPÇÕES até aparecer o programa ${programLabel(recipe.programs)}.`];
+  const option = recipe.usesSize ? (recipe.sizeOption ? { I: "I (450 g ou 600 g)", II: "II (900 g ou 1200 g)" }[recipe.sizeOption] : sizeOption(variant.size)) : null;
   if (option) steps.push(`Aperte QUANTIDADE DE MASSA e escolha a opção ${option}.`);
   if (recipe.usesColor) {
     const sandwich = recipe.programs.includes(11) ? " (no programa Sanduíche não dá para escolher a cor)" : "";
@@ -451,6 +496,30 @@ function setupSteps(recipe, variant) {
   }
   steps.push("Feche a tampa e aperte INICIAR/PARAR.");
   return steps;
+}
+
+function renderTime(recipe, variant) {
+  const times = cycleTimes(recipe, variant);
+  const panel = el("div", "time-panel");
+  panel.append(el("h2", null, "Quanto tempo leva"));
+
+  const distinct = [...new Set(times.map((t) => t.minutes))];
+  const main = Math.max(...distinct);
+  if (distinct.length === 1) {
+    panel.append(el("p", "time-main", `Tempo total: ${formatDuration(main)}`));
+  } else {
+    for (const t of times) panel.append(el("p", "time-main", `Programa ${t.program} ${PROGRAM_NAMES[t.program]}: ${formatDuration(t.minutes)}`));
+  }
+  if (recipe.programs.includes(8)) {
+    panel.append(el("p", "muted", "É só o ciclo da máquina. Depois ainda é preciso modelar, deixar crescer e assar, como nos passos abaixo."));
+  }
+  if (recipe.programs.includes(12)) {
+    panel.append(el("p", "muted", "O ciclo Assar leva 1 hora. O tempo de preparar a mistura antes disso não está incluído."));
+  }
+  if (recipe.before && recipe.before.length) {
+    panel.append(el("p", "muted", "O tempo do preparo em “Antes de começar” não está incluído."));
+  }
+  return panel;
 }
 
 function renderRecipe(recipe) {
@@ -527,6 +596,8 @@ function renderRecipe(recipe) {
       body.append(el("p", "muted", `Receita para pão de ${variant.size}`));
     }
 
+    body.append(renderTime(recipe, variant));
+
     const showConversions = load("convert", true) === true;
     const head = el("div", "section-head");
     head.append(el("h2", null, "Ingredientes"));
@@ -540,13 +611,20 @@ function renderRecipe(recipe) {
     body.append(head);
     body.append(renderIngredients(variant, showConversions));
 
+    if (recipe.before && recipe.before.length) {
+      body.append(el("h2", null, "Antes de começar"));
+      const before = el("ol", "steps");
+      for (const step of recipe.before) before.append(el("li", null, step));
+      body.append(before);
+    }
+
     body.append(el("h2", null, "Como programar"));
     const setup = el("ol", "steps");
     for (const step of setupSteps(recipe, variant)) setup.append(el("li", null, step));
     body.append(setup);
 
     if (recipe.steps.length) {
-      body.append(el("h2", null, "Durante o preparo"));
+      body.append(el("h2", null, "Depois de ligar a máquina"));
       const steps = el("ol", "steps");
       for (const step of recipe.steps) steps.append(el("li", null, step));
       body.append(steps);
@@ -568,11 +646,13 @@ function renderGuide() {
   const programs = el("ul", "ingredients");
   for (let n = 1; n <= 12; n++) {
     const li = el("li");
-    li.append(el("span", null, `${n} · ${PROGRAM_NAMES[n]}`), el("span", "qty", PROGRAM_TIMES[n]));
+    const total = PROGRAM_TOTALS[n];
+    const text = typeof total === "number" ? formatDuration(total) : `${formatDuration(total.I)} · ${formatDuration(total.II)}`;
+    li.append(el("span", null, `${n} · ${PROGRAM_NAMES[n]}`), el("span", "qty", text));
     programs.append(li);
   }
   app.append(programs);
-  app.append(el("p", "muted", "Tempo total para pães de 900 g e 1200 g. Pães menores levam um pouco menos."));
+  app.append(el("p", "muted", "Tempo total do ciclo. Quando há dois tempos, o primeiro é para pães de 450 g e 600 g (opção I) e o segundo para pães de 900 g e 1200 g (opção II)."));
 
   const tips = [
     "Medidas: use o copo e a colher medidora que vêm na caixa. Para farinha, o copo cheio tem 240 ml. Não pegue a farinha direto com o copo: encha com uma colher e nivele com uma espátula.",
@@ -580,6 +660,8 @@ function renderGuide() {
     "Temperatura: use ingredientes a cerca de 23 °C (nem quentes, nem gelados) e deixe o aparelho em ambiente entre 20 °C e 27 °C.",
     "Ponto da massa: depois de 5 ou 6 minutos, abra a tampa. A massa deve formar uma bola lisa. Se grudar na forma, acrescente 1 colher (sopa) de farinha. Se estiver disforme e dura, acrescente 1 colher (chá) de água.",
     "Timer: dá para adiar o preparo em até 13 horas. Use as setas para marcar quantas horas faltam até o pão ficar pronto e aperte INICIAR/PARAR. Não use receitas com leite ou ovos no timer em dias quentes. Em dias muito quentes, reduza a água em 1 ou 2 colheres (sopa).",
+    "Ingredientes que entram depois (⏱): em várias receitas (frutas, nozes, chocolate, fermento em pó etc.) esses itens ficam de fora no início. Ligue a máquina, espere o bip e siga o passo a passo de “Depois de ligar a máquina”. Em algumas receitas, o manual manda esperar cerca de 5 minutos depois do bip antes de abrir a tampa.",
+    "Programa 6 e 7 (Ultra Rápido): nos primeiros 6 minutos, abra a tampa e confira o ponto da massa.",
     "Depois de pronto: tire o pão logo após o bip. A máquina mantém o pão quente por 1 hora. Deixe descansar 15 minutos antes de cortar.",
     "Outra fornada: deixe a tampa aberta e espere 20 minutos para a máquina esfriar.",
     "Falta de energia: se a massa estava sendo amassada, reinicie. Se já estava crescendo, espere crescer e use o programa 12 (Assar). Se a luz faltar por mais de 20 minutos, descarte a massa.",
@@ -589,6 +671,21 @@ function renderGuide() {
   const list = el("ul", "tips");
   for (const tip of tips) list.append(el("li", null, tip));
   app.append(list);
+
+  app.append(el("h2", null, "O básico das massas"));
+  app.append(el("p", "muted", "Para as receitas com o programa 8 (Massa), quando a massa vai ao forno depois."));
+  const dough = [
+    "Escolha o programa Massa e aperte INICIAR/PARAR. Quando a massa estiver pronta, soa um bip e o display mostra 0:00.",
+    "Cubra uma superfície lisa com farinha e, com uma espátula de borracha, tire a massa da forma e coloque sobre ela.",
+    "Amasse com a mão para tirar todo o ar.",
+    "Modele a massa como preferir: bolinhos, rosquinhas etc.",
+    "Coloque a massa modelada numa forma de assar comum untada, cubra e deixe crescer por aproximadamente 1 hora.",
+    "Asse conforme indicado na receita. Tire do forno e deixe descansar ou sirva quente.",
+    "Massa salgada cresce mais rápido assim: aqueça o forno do fogão por 5 minutos e desligue. Modele a massa, ponha na forma, cubra com um pano limpo e deixe no forno desligado até dobrar de tamanho. Isso economiza cerca de meia hora.",
+  ];
+  const doughList = el("ol", "steps");
+  for (const step of dough) doughList.append(el("li", null, step));
+  app.append(doughList);
 
   app.append(
     el(
